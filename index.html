@@ -1,52 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harmeshver Singh | Principal DevOps Architect & Senior Full Stack Engineer</title>
     <meta name="description" content="Portfolio and interactive resume of Harmeshver Singh, Principal DevOps Architect & Senior Full Stack Engineer with 16+ years of distributed cloud architecture, IoT edge telemetry, and full-stack systems engineering.">
+    <meta name="theme-color" content="#06080f">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://reshwindblade.github.io/">
+    <meta property="og:title" content="Harmeshver Singh | Principal DevOps Architect">
+    <meta property="og:description" content="16+ years of distributed cloud architecture, IoT edge telemetry, and full-stack systems engineering.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='24' text-anchor='middle' fill='white'%3EHS%3C/text%3E%3C/svg%3E">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Fonts: Geist & Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (pinned) -->
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
                     },
                     colors: {
-                        slate: {
-                            925: '#070d1d',
-                            950: '#030712',
-                        },
-                        cyber: {
-                            cyan: '#06b6d4',
-                            emerald: '#10b981',
-                            indigo: '#6366f1',
-                            amber: '#f59e0b',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'scanline': 'scanline 8s linear infinite',
-                        'radar': 'radar 3s linear infinite',
-                    },
-                    keyframes: {
-                        scanline: {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(1000%)' }
+                        ink: {
+                            950: '#06080f',
+                            900: '#0a0d17',
+                            850: '#0e1220',
+                            800: '#151a2b',
                         }
                     }
                 }
@@ -54,1076 +45,1000 @@
         }
     </script>
 
+    <style type="text/tailwindcss">
+        @layer components {
+            .eyebrow { @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-indigo-300; }
+            .eyebrow-num { @apply text-slate-500; }
+            .section-title { @apply mt-3 text-3xl sm:text-[2.6rem] font-semibold leading-[1.1] tracking-tight text-white; }
+            .section-lead { @apply mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-400; }
+
+            .card { @apply relative rounded-2xl border border-white/[0.07] bg-white/[0.025] p-6 transition duration-300; }
+            .card-hover:hover { @apply -translate-y-0.5 border-white/[0.14] bg-white/[0.04] shadow-[0_20px_40px_-20px_rgba(79,70,229,0.35)]; }
+
+            .tag { @apply inline-flex items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-slate-300; }
+            .icon-tile { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border; }
+
+            .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950; }
+            .btn-primary { @apply bg-white text-ink-950 hover:bg-slate-200; }
+            .btn-ghost { @apply border border-white/10 bg-white/[0.03] text-slate-200 hover:border-white/20 hover:bg-white/[0.07] hover:text-white; }
+
+            .nav-link { @apply relative rounded-lg px-3 py-2 text-sm text-slate-400 transition-colors hover:text-white; }
+            .nav-link.is-active { @apply text-white; }
+            .nav-link.is-active::after { content: ''; @apply absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-cyan-300; }
+
+            .term-tab { @apply flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-4 py-2.5 text-slate-500 transition-colors hover:text-slate-200; }
+            .term-tab.is-active { @apply border-indigo-400 bg-ink-950/60 text-indigo-300; }
+
+            .seg-btn { @apply rounded-lg px-3.5 py-2 font-mono text-xs text-slate-400 transition-colors hover:text-white; }
+            .seg-btn.is-active { @apply bg-gradient-to-r from-fuchsia-500/80 to-violet-500/80 text-white shadow-lg shadow-fuchsia-500/20; }
+
+            .link-row { @apply flex items-center justify-between rounded-xl border border-white/[0.06] bg-ink-950/60 px-3.5 py-2.5 font-mono text-xs text-slate-200 transition; }
+            .link-row svg { @apply h-3.5 w-3.5 text-slate-500 transition; }
+            .link-row:hover svg { @apply -translate-y-px translate-x-px; }
+
+            .bullet { @apply flex gap-3; }
+            .bullet::before { content: ''; @apply mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-slate-500; }
+        }
+    </style>
+
     <style>
-        /* Glassmorphic Panels */
-        .glass {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        body { font-feature-settings: "ss01", "cv11"; }
+        ::selection { background: rgba(99, 102, 241, 0.55); color: #fff; }
+
+        /* Hero backdrop: soft glows + faded grid */
+        .hero-bg {
+            background:
+                radial-gradient(60% 50% at 20% 10%, rgba(99, 102, 241, 0.22), transparent 70%),
+                radial-gradient(45% 40% at 85% 25%, rgba(34, 211, 238, 0.10), transparent 70%),
+                radial-gradient(50% 40% at 50% 100%, rgba(16, 185, 129, 0.06), transparent 70%);
         }
-        .glass-premium {
-            background: radial-gradient(130% 130% at 0% 0%, rgba(30, 41, 59, 0.8) 0%, rgba(8, 14, 28, 0.95) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.08);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-card:hover {
-            border-color: rgba(99, 102, 241, 0.4);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
-        }
-        .hero-mesh {
-            background-color: #030712;
-            background-image: 
-                radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-                radial-gradient(at 85% 20%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
-                radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
-                linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 3rem 3rem, 3rem 3rem;
+        .hero-grid {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+                    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
         }
 
-        /* Timeline Connector */
-        .timeline-track::before {
+        /* Accent system: set --a on a parent, children pick it up */
+        .a-cyan{--a:34 211 238}.a-sky{--a:56 189 248}.a-indigo{--a:129 140 248}.a-violet{--a:167 139 250}
+        .a-fuchsia{--a:232 121 249}.a-pink{--a:244 114 182}.a-emerald{--a:52 211 153}.a-amber{--a:251 191 36}
+
+        .card.tint {
+            background: linear-gradient(160deg, rgb(var(--a) / 0.13), rgb(var(--a) / 0.03) 55%, rgba(255,255,255,0.015));
+            border-color: rgb(var(--a) / 0.24);
+        }
+        .card.tint:hover, .card.tint.tint-static { border-color: rgb(var(--a) / 0.45); }
+        .card.tint:hover { box-shadow: 0 26px 55px -26px rgb(var(--a) / 0.6); }
+        .tint-bar { overflow: hidden; }
+        .tint-bar::after {
+            content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgb(var(--a)), transparent);
+        }
+        .a-text { color: rgb(var(--a)); }
+        .a-icon {
+            color: rgb(var(--a)); background: rgb(var(--a) / 0.13); border-color: rgb(var(--a) / 0.32);
+            box-shadow: 0 0 26px -6px rgb(var(--a) / 0.65);
+        }
+        .tag.a-tag { color: rgb(var(--a)); border-color: rgb(var(--a) / 0.3); background: rgb(var(--a) / 0.09); }
+        .a-dot { background: rgb(var(--a)); box-shadow: 0 0 14px 3px rgb(var(--a) / 0.55); }
+        .a-rail { border-color: rgb(var(--a) / 0.4) !important; }
+        .a-bullet::before { background: rgb(var(--a)) !important; }
+        .a-pill { color: rgb(var(--a)); border: 1px solid rgb(var(--a) / 0.3); background: rgb(var(--a) / 0.1); }
+        a.a-link:hover { color: rgb(var(--a)); border-color: rgb(var(--a) / 0.5); background: rgb(var(--a) / 0.08); }
+        a.a-link:hover svg { color: rgb(var(--a)); }
+
+        .text-gradient-cyan    { background: linear-gradient(100deg, #67e8f9, #38bdf8 50%, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .text-gradient-fuchsia { background: linear-gradient(100deg, #f0abfc, #c084fc 50%, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .text-gradient-emerald { background: linear-gradient(100deg, #6ee7b7, #2dd4bf 50%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .text-gradient-amber   { background: linear-gradient(100deg, #fcd34d, #fb923c 50%, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* Hero aurora */
+        .aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.55; will-change: transform; }
+        @media (prefers-reduced-motion: no-preference) {
+            .aurora { animation: drift 18s ease-in-out infinite alternate; }
+            .aurora:nth-child(2) { animation-duration: 22s; animation-delay: -6s; }
+            .aurora:nth-child(3) { animation-duration: 26s; animation-delay: -12s; }
+        }
+        @keyframes drift {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            50%  { transform: translate3d(40px, -30px, 0) scale(1.08); }
+            100% { transform: translate3d(-30px, 25px, 0) scale(0.95); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(100deg, #c4b5fd 0%, #f0abfc 30%, #67e8f9 65%, #6ee7b7 100%);
+            -webkit-background-clip: text;
+                    background-clip: text;
+            color: transparent;
+        }
+
+        /* Subtle top highlight on cards */
+        .card-glow::before {
             content: '';
             position: absolute;
-            left: 20px;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, #10b981 0%, #6366f1 35%, #06b6d4 70%, #3b82f6 100%);
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 40%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+                    mask-composite: exclude;
+            pointer-events: none;
         }
-        @media (min-width: 1024px) {
-            .timeline-track::before {
-                left: 50%;
-                margin-left: -1px;
+
+        /* Scroll reveal (only when JS is running and motion is OK) */
+        @media (prefers-reduced-motion: no-preference) {
+            .js .reveal {
+                opacity: 0;
+                transform: translateY(14px);
+                transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+                transition-delay: var(--d, 0ms);
             }
+            .js .reveal.is-in { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
 
-        /* Scrollbar customization */
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #090f1f;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 9999px;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #334155; }
 
-        /* PRINT STYLESHEET: Generates an ultra clean standard PDF resume */
+        .print-only { display: none; }
+
+        /* PRINT: a clean, ink-on-paper resume */
         @media print {
-            body {
-                background: #ffffff !important;
-                color: #0f172a !important;
-            }
-            #navbar, #hero-terminal, #interactive-blueprint, #contact-cta, footer, .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            .glass, .glass-premium, .glass-card {
+            @page { margin: 14mm 15mm; }
+            html, body { background: #fff !important; }
+            body { font-size: 10pt; }
+            *, *::before, *::after {
+                color: #1f2937 !important;
                 background: transparent !important;
-                border: none !important;
                 box-shadow: none !important;
-                padding: 0 !important;
+                text-shadow: none !important;
+                -webkit-text-fill-color: currentColor !important;
+                border-color: #e5e7eb !important;
+                backdrop-filter: none !important;
+                transition: none !important;
+                animation: none !important;
             }
-            .timeline-track::before {
-                display: none !important;
-            }
-            a {
-                color: #1e293b !important;
-                text-decoration: none !important;
-            }
-            h1, h2, h3, h4 {
-                color: #0f172a !important;
-            }
-            .page-break {
-                page-break-before: always;
-            }
-        }
-        .print-only {
-            display: none;
+            h1, h2, h3, h4, strong { color: #0b1020 !important; }
+            .no-print, #navbar, #hero-terminal, #blueprint, #stats, #contact, footer, #toast-box { display: none !important; }
+            .print-only { display: block !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            section { padding-top: 10pt !important; padding-bottom: 10pt !important; min-height: 0 !important; border: 0 !important; }
+            #about { padding-top: 0 !important; }
+            #about h1 { font-size: 26pt !important; }
+            .section-title { font-size: 15pt !important; margin-top: 2pt !important; }
+            .section-lead { display: none !important; }
+            .card { padding: 8pt 10pt !important; border: 1px solid #e5e7eb !important; transform: none !important; }
+            .timeline-item, .reveal.mb-12, .reveal.mb-14, .reveal.mb-16, #skills-grid > *, .project-card { break-inside: avoid; }
+            .bullet::before { background: #9ca3af !important; }
+            .project-card .mt-auto { margin-top: 0 !important; }
+            h2, h3 { break-after: avoid; }
+            .timeline-dot { border: 2px solid #6366f1 !important; }
+            .icon-tile, .eyebrow-num { display: none !important; }
+            #about > div > div { gap: 6pt !important; }
+            #about .space-y-7 > * + * { margin-top: 8pt !important; }
+            #skills-grid, #portfolio-cards-container { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8pt !important; }
+            #skills-grid > *, .project-card { display: flex !important; }
+            #skills-grid h3, .project-card h3 { margin-top: 0 !important; font-size: 10.5pt !important; }
+            #skills-grid .mt-6, .project-card .mb-6 { margin-top: 6pt !important; margin-bottom: 6pt !important; }
+            .project-card .mb-5 { display: none !important; }
+            .link-row { padding: 1pt 0 !important; border: 0 !important; }
+            .link-row svg { display: none !important; }
+            .tag { font-size: 7.5pt !important; padding: 0 4pt !important; }
+            .reveal.mb-12, .reveal.mb-14, .reveal.mb-16 { margin-bottom: 8pt !important; }
+            .timeline-item > div { padding-bottom: 8pt !important; }
+            .timeline-item .card ul { margin-top: 6pt !important; }
+            .timeline-item .card ul > li + li { margin-top: 3pt !important; }
+            .timeline-item .card > div:last-child { margin-top: 6pt !important; padding-top: 6pt !important; }
+            a { text-decoration: none !important; }
         }
     </style>
 </head>
 
-<body class="bg-slate-950 text-slate-100 selection:bg-indigo-600 selection:text-white antialiased overflow-x-hidden">
+<body class="bg-ink-950 font-sans text-slate-200 antialiased overflow-x-hidden">
 
-    <!-- Top Sticky Telemetry & Navigation Bar -->
-    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-900/90 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo & Live Pulse -->
-            <a href="#" class="flex items-center gap-3 group">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+        <div id="scroll-progress" class="absolute left-0 top-0 h-0.5 w-0 bg-gradient-to-r from-indigo-500 via-fuchsia-400 via-60% to-amber-300"></div>
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+            <a href="#about" class="group flex items-center gap-3" aria-label="Back to top">
                 <div class="relative">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 flex items-center justify-center font-mono font-black text-white text-sm shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
-                        HS
-                    </div>
-                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full animate-ping"></span>
-                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-cyan-400 font-mono text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition-transform duration-300 group-hover:scale-105">HS</div>
+                    <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink-950 bg-emerald-400"></span>
                 </div>
-                <div class="flex flex-col">
+                <div class="leading-tight">
                     <div class="flex items-center gap-2">
-                        <span class="text-sm font-extrabold tracking-wider text-white uppercase">Harmeshver<span class="text-indigo-400">.S</span></span>
-                        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">SYSTEM OPERATIONAL</span>
+                        <span class="text-sm font-semibold tracking-tight text-white">Harmeshver Singh</span>
+                        <span class="hidden rounded border border-emerald-400/20 bg-emerald-400/10 px-1.5 py-px font-mono text-[9px] tracking-wider text-emerald-300 lg:inline-block">SYSTEM OPERATIONAL</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 font-mono tracking-widest uppercase">Principal DevOps Architect</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Principal DevOps Architect</span>
                 </div>
             </a>
 
-            <!-- Desktop Links & Action Buttons -->
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-white transition-colors py-2 relative group">
-                    About
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#blueprint" class="hover:text-white transition-colors py-2 relative group">
-                    Architecture
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#skills" class="hover:text-white transition-colors py-2 relative group">
-                    Stack
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#experience" class="hover:text-white transition-colors py-2 relative group">
-                    History
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#portfolio" class="hover:text-white transition-colors py-2 relative group">
-                    Live Nodes
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-
-                <!-- Quick Action Buttons: Print PDF & Contact -->
-                <button onclick="window.print()" title="Print or Save as Clean ATS Resume PDF" class="p-2.5 rounded-xl glass hover:bg-slate-800 text-slate-300 hover:text-white transition-all border border-slate-700/60" aria-label="Print Resume">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
+            <div class="hidden items-center gap-1 md:flex">
+                <a href="#about" class="nav-link" data-nav="about">About</a>
+                <a href="#blueprint" class="nav-link" data-nav="blueprint">Architecture</a>
+                <a href="#skills" class="nav-link" data-nav="skills">Stack</a>
+                <a href="#experience" class="nav-link" data-nav="experience">History</a>
+                <a href="#portfolio" class="nav-link" data-nav="portfolio">Live Nodes</a>
+                <span class="mx-2 h-5 w-px bg-white/10"></span>
+                <button onclick="window.print()" title="Print or save as a clean ATS-friendly PDF" class="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white" aria-label="Print Resume">
+                    <i data-lucide="printer" class="h-4 w-4"></i>
                 </button>
-                <a href="#contact" class="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white text-xs uppercase tracking-wider rounded-xl font-bold shadow-lg shadow-indigo-600/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-                    <span>Connect Node</span>
+                <a href="#contact" class="ml-1 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition hover:brightness-110">
+                    <i data-lucide="terminal" class="h-3.5 w-3.5"></i>
+                    Connect Node
                 </a>
             </div>
 
-            <!-- Mobile Drawer Button -->
-            <div class="flex items-center gap-2 md:hidden">
-                <button onclick="window.print()" class="p-2 rounded-lg glass text-slate-300" aria-label="Print Resume">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
+            <div class="flex items-center gap-1 md:hidden">
+                <button onclick="window.print()" class="rounded-lg p-2 text-slate-300" aria-label="Print Resume">
+                    <i data-lucide="printer" class="h-4 w-4"></i>
                 </button>
-                <button class="p-2 rounded-lg glass text-slate-300 hover:text-white focus:outline-none" onclick="toggleMenu()" aria-label="Toggle Menu">
-                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                <button class="rounded-lg p-2 text-slate-300 hover:text-white" onclick="toggleMenu()" aria-label="Toggle Menu" aria-expanded="false" id="menu-btn">
+                    <span id="menu-icon-open"><i data-lucide="menu" class="h-5 w-5"></i></span>
+                    <span id="menu-icon-close" class="hidden"><i data-lucide="x" class="h-5 w-5"></i></span>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-900 absolute top-20 left-0 w-full flex flex-col p-6 space-y-4 animate__animated animate__fadeIn">
-            <a href="#about" onclick="toggleMenu()" class="text-slate-300 hover:text-white py-2.5 border-b border-slate-900 flex items-center justify-between"><span>About Overview</span> <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
-            <a href="#blueprint" onclick="toggleMenu()" class="text-slate-300 hover:text-white py-2.5 border-b border-slate-900 flex items-center justify-between"><span>Cloud Architecture</span> <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
-            <a href="#skills" onclick="toggleMenu()" class="text-slate-300 hover:text-white py-2.5 border-b border-slate-900 flex items-center justify-between"><span>Technical Mastery</span> <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
-            <a href="#experience" onclick="toggleMenu()" class="text-slate-300 hover:text-white py-2.5 border-b border-slate-900 flex items-center justify-between"><span>Deployment Timeline</span> <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
-            <a href="#portfolio" onclick="toggleMenu()" class="text-slate-300 hover:text-white py-2.5 border-b border-slate-900 flex items-center justify-between"><span>Live Deployed Sites</span> <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
-            <div class="pt-2 flex flex-col gap-2">
-                <button onclick="window.print()" class="w-full py-3 glass rounded-xl text-center font-bold text-slate-200 flex items-center justify-center gap-2">
-                    <i data-lucide="file-down" class="w-4 h-4"></i> Download / Print PDF
-                </button>
-                <a href="#contact" onclick="toggleMenu()" class="w-full py-3 bg-indigo-600 text-white rounded-xl text-center font-bold shadow-md shadow-indigo-600/20">Contact Node</a>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden border-t border-white/5 bg-ink-950/95 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden">
+            <a href="#about" onclick="toggleMenu()" class="flex items-center justify-between border-b border-white/5 py-3 text-slate-300 hover:text-white"><span>About Overview</span><i data-lucide="chevron-right" class="h-4 w-4 text-slate-600"></i></a>
+            <a href="#blueprint" onclick="toggleMenu()" class="flex items-center justify-between border-b border-white/5 py-3 text-slate-300 hover:text-white"><span>Cloud Architecture</span><i data-lucide="chevron-right" class="h-4 w-4 text-slate-600"></i></a>
+            <a href="#skills" onclick="toggleMenu()" class="flex items-center justify-between border-b border-white/5 py-3 text-slate-300 hover:text-white"><span>Technical Mastery</span><i data-lucide="chevron-right" class="h-4 w-4 text-slate-600"></i></a>
+            <a href="#experience" onclick="toggleMenu()" class="flex items-center justify-between border-b border-white/5 py-3 text-slate-300 hover:text-white"><span>Deployment Timeline</span><i data-lucide="chevron-right" class="h-4 w-4 text-slate-600"></i></a>
+            <a href="#portfolio" onclick="toggleMenu()" class="flex items-center justify-between border-b border-white/5 py-3 text-slate-300 hover:text-white"><span>Live Deployed Sites</span><i data-lucide="chevron-right" class="h-4 w-4 text-slate-600"></i></a>
+            <div class="flex flex-col gap-2 pt-4">
+                <button onclick="window.print()" class="btn btn-ghost w-full"><i data-lucide="file-down" class="h-4 w-4"></i> Download / Print PDF</button>
+                <a href="#contact" onclick="toggleMenu()" class="btn w-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white">Contact Node</a>
             </div>
         </div>
     </nav>
 
-    <section class="min-h-screen pt-28 pb-16 hero-mesh relative overflow-hidden flex items-center">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Bio Column -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-500/10 border border-indigo-500/25 rounded-full text-indigo-300 text-xs font-mono font-medium">
-                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
-                        <span>CLUSTER HOST: github.io / RESHWINDBLADE</span>
-                    </div>
+    <main>
+        <!-- Hero -->
+        <section id="about" class="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-28">
+            <div class="pointer-events-none absolute inset-0 overflow-hidden no-print" aria-hidden="true">
+                <div class="aurora -left-32 top-10 h-[28rem] w-[28rem] bg-indigo-600/50"></div>
+                <div class="aurora right-[-6rem] top-24 h-[24rem] w-[24rem] bg-fuchsia-600/35"></div>
+                <div class="aurora bottom-[-8rem] left-1/3 h-[26rem] w-[30rem] bg-cyan-500/25"></div>
+            </div>
+            <div class="hero-bg pointer-events-none absolute inset-0 no-print"></div>
+            <div class="hero-grid pointer-events-none absolute inset-0 no-print"></div>
 
-                    <div class="space-y-3">
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-                            Harmeshver <br class="hidden sm:block">
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400">
-                                Singh
+            <div class="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
+                <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
+
+                    <div class="min-w-0 space-y-7 lg:col-span-6">
+                        <div class="reveal no-print inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-2 pr-3 font-mono text-[11px] text-slate-300">
+                            <span class="relative flex h-2 w-2">
+                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
                             </span>
-                        </h1>
-                        <p class="text-lg sm:text-xl font-semibold text-slate-300">
-                            Principal DevOps & Systems Architect <span class="text-indigo-400">|</span> Senior Full Stack Engineer
+                            CLUSTER HOST: github.io / RESHWINDBLADE
+                        </div>
+
+                        <div class="reveal space-y-4" style="--d: 60ms">
+                            <h1 class="text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+                                Harmeshver<br>
+                                <span class="text-gradient">Singh</span>
+                            </h1>
+                            <p class="text-lg font-medium text-slate-300 sm:text-xl">
+                                Principal DevOps &amp; Systems Architect <span class="mx-1 text-slate-600">/</span> Senior Full Stack Engineer
+                            </p>
+                            <p class="print-only text-sm">
+                                reshwindblade@gmail.com &nbsp;·&nbsp; +60 16-215 7280 &nbsp;·&nbsp; Petaling Jaya, Malaysia &nbsp;·&nbsp; reshwindblade.github.io
+                            </p>
+                        </div>
+
+                        <p class="reveal max-w-xl text-[15px] leading-relaxed text-slate-400 sm:text-base" style="--d: 120ms">
+                            Architecting high-concurrency microservices, IoT hardware telemetry networks, and automated CI/CD cloud mesh environments. Transforming multi-tiered platforms across Malaysia &amp; Southeast Asia for <span class="font-medium text-white">16+ years</span>.
                         </p>
+
+                        <dl class="reveal no-print grid max-w-lg grid-cols-3 divide-x divide-white/[0.07] rounded-2xl border border-white/[0.08] bg-gradient-to-r from-emerald-400/[0.06] via-sky-400/[0.05] to-fuchsia-400/[0.07] font-mono" style="--d: 180ms">
+                            <div class="px-4 py-3">
+                                <dt class="text-[10px] uppercase tracking-wider text-slate-500">Status</dt>
+                                <dd class="mt-1 flex items-center gap-1.5 text-xs font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>ACTIVE</dd>
+                            </div>
+                            <div class="px-4 py-3">
+                                <dt class="text-[10px] uppercase tracking-wider text-slate-500">Location</dt>
+                                <dd class="mt-1 text-xs font-medium leading-snug text-sky-300">Petaling Jaya, MY</dd>
+                            </div>
+                            <div class="px-4 py-3">
+                                <dt class="text-[10px] uppercase tracking-wider text-slate-500">Uptime</dt>
+                                <dd class="mt-1 text-xs font-medium text-fuchsia-300">99.99%</dd>
+                            </div>
+                        </dl>
+
+                        <div class="reveal no-print flex flex-wrap items-center gap-3 pt-1" style="--d: 240ms">
+                            <a href="#experience" class="btn btn-primary group">
+                                Deployment History
+                                <i data-lucide="arrow-down" class="h-4 w-4 transition-transform group-hover:translate-y-0.5"></i>
+                            </a>
+                            <button onclick="copyEmailToClipboard()" class="btn btn-ghost group">
+                                <i data-lucide="copy" class="h-4 w-4 text-fuchsia-300"></i>
+                                Copy Email
+                            </button>
+                            <a href="https://wa.me/60162157280" target="_blank" rel="noopener" class="btn border border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300 hover:bg-emerald-400/[0.12]" title="WhatsApp Message">
+                                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                                WhatsApp
+                            </a>
+                        </div>
                     </div>
 
-                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
-                        Architecting high-concurrency microservices, IoT hardware telemetry networks, and automated CI/CD cloud mesh environments. Transforming multi-tiered platforms across Malaysia & Southeast Asia for <span class="text-white font-semibold underline decoration-indigo-500 decoration-2">16+ years</span>.
-                    </p>
+                    <!-- Terminal -->
+                    <div class="reveal w-full min-w-0 lg:col-span-6" id="hero-terminal" style="--d: 200ms">
+                        <div class="relative">
+                            <div class="absolute -inset-px rounded-2xl bg-gradient-to-br from-fuchsia-500/50 via-indigo-500/30 to-cyan-400/40 blur-[1px]"></div>
+                            <div class="relative overflow-hidden rounded-2xl bg-ink-900 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),0_0_80px_-20px_rgba(192,38,211,0.35)]">
+                                <div class="flex items-center justify-between border-b border-white/[0.06] bg-ink-950/80 px-4 py-3">
+                                    <div class="flex min-w-0 items-center gap-2">
+                                        <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+                                        <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+                                        <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+                                        <span class="ml-2 truncate font-mono text-[11px] text-slate-500">bash ~ ssh harmeshver@k8s-master-node</span>
+                                    </div>
+                                    <div class="hidden shrink-0 items-center gap-1.5 rounded border border-indigo-400/20 bg-indigo-400/10 px-2 py-0.5 font-mono text-[10px] text-indigo-300 sm:flex">
+                                        <i data-lucide="lock" class="h-3 w-3"></i> ROOT PRIVILEGES
+                                    </div>
+                                </div>
 
-                    <!-- Real-Time Metric Badges -->
-                    <div class="grid grid-cols-3 gap-3 font-mono text-xs max-w-lg">
-                        <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
-                            <span class="text-slate-500 block text-[10px] uppercase">STATUS</span>
-                            <span class="text-emerald-400 font-bold flex items-center gap-1 mt-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ACTIVE
-                            </span>
-                        </div>
-                        <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
-                            <span class="text-slate-500 block text-[10px] uppercase">LOCATION</span>
-                            <span class="text-slate-200 font-bold mt-0.5 block truncate">Petaling Jaya, MY</span>
-                        </div>
-                        <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
-                            <span class="text-slate-500 block text-[10px] uppercase">UPTIME</span>
-                            <span class="text-cyan-400 font-bold mt-0.5 block">99.99%</span>
+                                <div class="custom-scroll flex overflow-x-auto border-b border-white/[0.06] bg-ink-900 font-mono text-[11px]" role="tablist">
+                                    <button onclick="switchTerminalTab('system')" data-tab="system" class="term-tab is-active" role="tab">
+                                        <i data-lucide="cpu" class="h-3.5 w-3.5"></i> cluster_stats.sh
+                                    </button>
+                                    <button onclick="switchTerminalTab('skills')" data-tab="skills" class="term-tab" role="tab">
+                                        <i data-lucide="file-code" class="h-3.5 w-3.5"></i> stack_manifest.yml
+                                    </button>
+                                    <button onclick="switchTerminalTab('ping')" data-tab="ping" class="term-tab" role="tab">
+                                        <i data-lucide="activity" class="h-3.5 w-3.5"></i> telemetry_probe.py
+                                    </button>
+                                    <button onclick="switchTerminalTab('interactive')" data-tab="interactive" class="term-tab" role="tab">
+                                        <i data-lucide="terminal" class="h-3.5 w-3.5"></i> live_shell &gt;_
+                                    </button>
+                                </div>
+
+                                <div class="custom-scroll h-80 overflow-y-auto bg-ink-950/70 p-5 font-mono text-xs" id="terminal-screen">
+                                    <!-- Tab 1 -->
+                                    <div id="content-system" class="space-y-4">
+                                        <div class="flex justify-between gap-4 text-slate-500">
+                                            <span># [INIT] Probing telemetry across regional clusters...</span>
+                                            <span class="shrink-0 text-emerald-400">[ALL HEALTHY]</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div class="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                                                <div class="text-[10px] uppercase tracking-wider text-slate-500">Cluster Workload</div>
+                                                <div class="mt-1 flex items-center gap-2 text-base font-semibold text-emerald-300">
+                                                    <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.5)]"></span> 99.8% Healthy
+                                                </div>
+                                            </div>
+                                            <div class="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                                                <div class="text-[10px] uppercase tracking-wider text-slate-500">Container Registry</div>
+                                                <div class="mt-1 text-base font-semibold text-indigo-300">0 Defect Rate</div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-3 pt-1">
+                                            <div>
+                                                <div class="mb-1.5 flex justify-between text-[11px]">
+                                                    <span class="text-slate-300">Kubernetes, Docker &amp; CI/CD Automation</span>
+                                                    <span class="text-cyan-300">96%</span>
+                                                </div>
+                                                <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                                                    <div class="skill-bar h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" data-w="96%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="mb-1.5 flex justify-between text-[11px]">
+                                                    <span class="text-slate-300">Backend API Services (Java / Laravel / Python)</span>
+                                                    <span class="text-indigo-300">94%</span>
+                                                </div>
+                                                <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                                                    <div class="skill-bar h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" data-w="94%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="mb-1.5 flex justify-between text-[11px]">
+                                                    <span class="text-slate-300">IoT Edge Device Telemetry &amp; Hardware Systems</span>
+                                                    <span class="text-emerald-300">90%</span>
+                                                </div>
+                                                <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                                                    <div class="skill-bar h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" data-w="90%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tab 2 -->
+                                    <div id="content-skills" class="hidden space-y-1 leading-relaxed text-slate-300">
+                                        <span class="text-indigo-300">architect:</span> <span class="text-amber-200">"Harmeshver Singh"</span><br>
+                                        <span class="text-indigo-300">specialization:</span> <span class="text-cyan-200">"High Concurrency &amp; Edge IoT Infrastructure"</span><br>
+                                        <span class="text-indigo-300">active_role:</span> <span class="text-emerald-200">"Principal DevOps &amp; Systems Architect @ dobiQueen"</span><br>
+                                        <span class="text-indigo-300">infrastructure_mesh:</span><br>
+                                        &nbsp;&nbsp;<span class="text-slate-600">-</span> Kubernetes (K8s), Docker Swarm, MicroK8s<br>
+                                        &nbsp;&nbsp;<span class="text-slate-600">-</span> Terraform (IaC), Ansible, GitHub Actions CI/CD<br>
+                                        &nbsp;&nbsp;<span class="text-slate-600">-</span> AWS (EKS, Lambda, SQS, S3, RDS, CloudWatch)<br>
+                                        <span class="text-indigo-300">core_backends:</span><br>
+                                        &nbsp;&nbsp;<span class="text-slate-600">-</span> PHP/Laravel, Java/Spring Boot, Python, Ruby on Rails<br>
+                                        <span class="text-indigo-300">client_engines:</span><br>
+                                        &nbsp;&nbsp;<span class="text-slate-600">-</span> Vue.js, React, PhaserJS, TailwindCSS, WebSockets<br>
+                                        <span class="text-indigo-300">security_compliance:</span> <span class="text-violet-200">"Zero-Trust, RBAC, Hardware Edge Encryption"</span>
+                                    </div>
+
+                                    <!-- Tab 3 -->
+                                    <div id="content-ping" class="hidden space-y-3">
+                                        <div class="text-slate-500"># python3 telemetry_probe.py --ping-all --geo MY-SEASIA</div>
+                                        <div class="space-y-1.5">
+                                            <div class="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2">
+                                                <span class="text-slate-300">adventurershallmy.com</span>
+                                                <span class="flex items-center gap-1.5 text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>24ms [LIVE]</span>
+                                            </div>
+                                            <div class="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2">
+                                                <span class="text-slate-300">symbaroum.online</span>
+                                                <span class="flex items-center gap-1.5 text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>28ms [LIVE]</span>
+                                            </div>
+                                            <div class="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2">
+                                                <span class="text-slate-300">dnd5e.online</span>
+                                                <span class="flex items-center gap-1.5 text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>32ms [LIVE]</span>
+                                            </div>
+                                            <div class="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2">
+                                                <span class="text-slate-300">myparadisium.com/game</span>
+                                                <span class="flex items-center gap-1.5 text-cyan-300"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span>41ms [LIVE]</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tab 4 -->
+                                    <div id="content-interactive" class="hidden space-y-2">
+                                        <div class="text-[11px] text-slate-500">
+                                            Type a command (<span class="text-indigo-300">help</span>, <span class="text-cyan-300">skills</span>, <span class="text-emerald-300">roles</span>, <span class="text-amber-300">contact</span>, <span class="text-slate-300">clear</span>):
+                                        </div>
+                                        <div id="interactive-output" class="space-y-1 leading-snug text-slate-300"></div>
+                                        <form id="interactive-form" onsubmit="handleShellCommand(event)" class="flex items-center gap-2 pt-1">
+                                            <span class="shrink-0 text-emerald-400">guest@harmeshver-box:~$</span>
+                                            <input type="text" id="interactive-input" class="flex-1 border-none bg-transparent font-mono text-xs text-white caret-indigo-400 outline-none placeholder:text-slate-600" autocomplete="off" spellcheck="false" placeholder="type 'help'..." aria-label="Shell command">
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Call to Action Buttons -->
-                    <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="#experience" class="px-6 py-3.5 bg-white text-slate-950 font-extrabold rounded-xl hover:bg-slate-100 shadow-xl shadow-white/5 transition-all flex items-center gap-2 group">
-                            <span>Deployment History</span>
-                            <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform"></i>
+                </div>
+            </div>
+
+            <a href="#stats" class="no-print absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-600 transition-colors hover:text-slate-400 lg:flex" aria-label="Scroll down">
+                Scroll
+                <span class="h-8 w-px bg-gradient-to-b from-slate-600 to-transparent"></span>
+            </a>
+        </section>
+
+        <!-- Stats strip -->
+        <section id="stats" class="relative border-y border-white/[0.06] bg-gradient-to-r from-indigo-950/70 via-fuchsia-950/30 to-cyan-950/50">
+            <div class="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
+                <div class="reveal border-white/[0.06] py-8 md:border-r md:pr-6">
+                    <div class="bg-gradient-to-br from-indigo-300 to-violet-400 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">16+</div>
+                    <div class="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Years in Production</div>
+                </div>
+                <div class="reveal border-white/[0.06] py-8 pl-6 md:border-r" style="--d: 60ms">
+                    <div class="bg-gradient-to-br from-cyan-300 to-sky-500 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">50+</div>
+                    <div class="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Cloud Topologies Built</div>
+                </div>
+                <div class="reveal border-t border-white/[0.06] py-8 md:border-r md:border-t-0 md:pl-6" style="--d: 120ms">
+                    <div class="bg-gradient-to-br from-emerald-300 to-teal-500 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">99.99%</div>
+                    <div class="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Service Availability Record</div>
+                </div>
+                <div class="reveal border-t border-white/[0.06] py-8 pl-6 md:border-t-0" style="--d: 180ms">
+                    <div class="bg-gradient-to-br from-amber-300 to-pink-500 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">10+</div>
+                    <div class="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Enterprise Stacks Mastered</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section id="blueprint" class="relative scroll-mt-16 overflow-hidden py-24 sm:py-32">
+            <div class="pointer-events-none absolute rounded-full blur-[120px] no-print -left-40 top-0 h-[30rem] w-[40rem] bg-cyan-500/10" aria-hidden="true"></div>
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
+                <div class="reveal mb-14">
+                    <span class="eyebrow text-cyan-300"><span class="eyebrow-num">01</span> System Architecture Visualizer</span>
+                    <h2 class="section-title">Distributed Enterprise <span class="text-gradient-cyan">Topology</span></h2>
+                    <p class="section-lead">An architectural overview representing how I design multi-tenant cloud ecosystems, edge IoT data ingest, and zero-downtime deployment meshes.</p>
+                </div>
+
+                <div class="relative grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    <!-- Flow line (desktop) -->
+                    <div class="pointer-events-none absolute left-6 right-6 top-11 hidden h-px bg-gradient-to-r from-cyan-400 via-indigo-400 via-60% to-amber-400 opacity-60 lg:block"></div>
+
+                    <div class="reveal card card-glow tint tint-bar a-cyan">
+                        <div class="icon-tile relative bg-ink-900 a-icon"><i data-lucide="globe" class="h-5 w-5"></i></div>
+                        <div class="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] a-text">Layer 01 // Ingress</div>
+                        <h3 class="mt-1.5 text-lg font-semibold text-white">Edge &amp; Load Balancing</h3>
+                        <p class="mt-2 text-[13px] leading-relaxed text-slate-400">Cloudflare / AWS CloudFront edge caching, SSL offloading, DDoS mitigations, and Traefik ingress controller.</p>
+                        <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag a-tag">WAF</span><span class="tag">Traefik</span><span class="tag">TLS 1.3</span></div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-indigo" style="--d: 80ms">
+                        <div class="icon-tile relative bg-ink-900 a-icon"><i data-lucide="layers" class="h-5 w-5"></i></div>
+                        <div class="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] a-text">Layer 02 // Orchestration</div>
+                        <h3 class="mt-1.5 text-lg font-semibold text-white">Kubernetes &amp; Services</h3>
+                        <p class="mt-2 text-[13px] leading-relaxed text-slate-400">Containerized Spring Boot &amp; Laravel worker pools, auto-scaling horizontal pod autoscalers (HPA), and Redis cache clusters.</p>
+                        <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag a-tag">K8s Clusters</span><span class="tag">Docker</span><span class="tag">Redis</span></div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-emerald" style="--d: 160ms">
+                        <div class="icon-tile relative bg-ink-900 a-icon"><i data-lucide="cpu" class="h-5 w-5"></i></div>
+                        <div class="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] a-text">Layer 03 // Edge Computing</div>
+                        <h3 class="mt-1.5 text-lg font-semibold text-white">IoT Telemetry Pipe</h3>
+                        <p class="mt-2 text-[13px] leading-relaxed text-slate-400">Hardware controllers at retail outlets transmit live sensor telemetry and financial tokens via secure lightweight MQTT/WebSocket protocols.</p>
+                        <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag a-tag">MQTT</span><span class="tag">WebSockets</span><span class="tag">Edge Gateway</span></div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-amber" style="--d: 240ms">
+                        <div class="icon-tile relative bg-ink-900 a-icon"><i data-lucide="shield-check" class="h-5 w-5"></i></div>
+                        <div class="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] a-text">Layer 04 // Observability</div>
+                        <h3 class="mt-1.5 text-lg font-semibold text-white">IaC &amp; APM Monitoring</h3>
+                        <p class="mt-2 text-[13px] leading-relaxed text-slate-400">Infrastructure defined in Terraform with automated Canary deployment pipelines, Prometheus, Grafana, and automated incident alarms.</p>
+                        <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag a-tag">Terraform</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] bg-ink-900/40 py-24 sm:py-32">
+            <div class="pointer-events-none absolute rounded-full blur-[120px] no-print -right-40 top-10 h-[30rem] w-[40rem] bg-fuchsia-600/10" aria-hidden="true"></div>
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
+                <div class="reveal mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <div>
+                        <span class="eyebrow text-fuchsia-300"><span class="eyebrow-num">02</span> Battle-Tested Capabilities</span>
+                        <h2 class="section-title">Core Technical <span class="text-gradient-fuchsia">Arsenal</span></h2>
+                    </div>
+                    <div id="skill-filters" class="no-print inline-flex flex-wrap gap-1 self-start rounded-xl border border-white/[0.07] bg-ink-950/70 p-1 md:self-auto">
+                        <button onclick="filterSkills('all')" data-filter="all" class="seg-btn is-active">All Nodes</button>
+                        <button onclick="filterSkills('devops')" data-filter="devops" class="seg-btn">DevOps &amp; Cloud</button>
+                        <button onclick="filterSkills('backend')" data-filter="backend" class="seg-btn">Core Backend</button>
+                        <button onclick="filterSkills('frontend')" data-filter="frontend" class="seg-btn">Frontend &amp; Games</button>
+                    </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="skills-grid">
+                    <div class="reveal card card-glow tint tint-bar a-emerald flex flex-col" data-category="devops">
+                        <div class="icon-tile a-icon"><i data-lucide="server" class="h-5 w-5"></i></div>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Cloud &amp; Container Orchestration</h3>
+                        <p class="mt-2 flex-1 text-[13px] leading-relaxed text-slate-400">Architecting resilient multi-node clusters, automated zero-downtime rolling updates, and self-healing topologies.</p>
+                        <div class="mt-6 flex flex-wrap gap-1.5">
+                            <span class="tag a-tag">Kubernetes (K8s)</span>
+                            <span class="tag a-tag">Docker Swarm</span>
+                            <span class="tag a-tag">Terraform (IaC)</span>
+                            <span class="tag">AWS / EC2 / SQS</span>
+                            <span class="tag">CI/CD Pipelines</span>
+                            <span class="tag">Bash Automation</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-violet flex flex-col" data-category="backend" style="--d: 80ms">
+                        <div class="icon-tile a-icon"><i data-lucide="code-xml" class="h-5 w-5"></i></div>
+                        <h3 class="mt-5 text-lg font-semibold text-white">Core Backend &amp; Database Systems</h3>
+                        <p class="mt-2 flex-1 text-[13px] leading-relaxed text-slate-400">Engineered for high transactional throughput, ACID-compliance, strict security barriers, and thread concurrency.</p>
+                        <div class="mt-6 flex flex-wrap gap-1.5">
+                            <span class="tag a-tag">Laravel / PHP</span>
+                            <span class="tag a-tag">Java / Spring Boot</span>
+                            <span class="tag a-tag">MySQL &amp; MariaDB</span>
+                            <span class="tag">Python Scripting</span>
+                            <span class="tag">Ruby on Rails</span>
+                            <span class="tag">RESTful / WebSockets</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-pink flex flex-col" data-category="frontend" style="--d: 160ms">
+                        <div class="icon-tile a-icon"><i data-lucide="layout-template" class="h-5 w-5"></i></div>
+                        <h3 class="mt-5 text-lg font-semibold text-white">UI Architecture &amp; Web Gaming</h3>
+                        <p class="mt-2 flex-1 text-[13px] leading-relaxed text-slate-400">Building real-time graphical interfaces, interactive canvas game loops, and responsive interfaces with lightweight footprints.</p>
+                        <div class="mt-6 flex flex-wrap gap-1.5">
+                            <span class="tag a-tag">VueJS / React</span>
+                            <span class="tag a-tag">PhaserJS Engine</span>
+                            <span class="tag a-tag">Tailwind CSS</span>
+                            <span class="tag">Web Audio &amp; Canvas</span>
+                            <span class="tag">8thWall AR</span>
+                            <span class="tag">TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] py-24 sm:py-32">
+            <div class="pointer-events-none absolute rounded-full blur-[120px] no-print -left-40 top-20 h-[30rem] w-[36rem] bg-emerald-500/10" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute rounded-full blur-[120px] no-print -right-40 bottom-20 h-[30rem] w-[36rem] bg-pink-500/10" aria-hidden="true"></div>
+            <div class="mx-auto max-w-5xl px-5 sm:px-8">
+                <div class="reveal mb-16">
+                    <span class="eyebrow text-emerald-300"><span class="eyebrow-num">03</span> Deployment Chronology</span>
+                    <h2 class="section-title">Career Architecture <span class="text-gradient-emerald">Log</span></h2>
+                    <p class="section-lead">16+ years of verified production leadership across enterprise commerce, consumer apps, and real-time systems.</p>
+                </div>
+
+                <ol class="relative">
+                    <!-- dobiQueen -->
+                    <li class="timeline-item reveal a-emerald relative grid md:grid-cols-[11rem_1fr] md:gap-x-10">
+                        <span class="timeline-dot a-dot absolute left-0 top-1.5 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-ink-950 md:left-[13.5rem] md:top-8"></span>
+                        <div class="a-rail border-l border-white/10 pb-4 pl-8 md:border-0 md:pb-0 md:pl-0 md:pt-6 md:text-right">
+                            <div class="font-mono text-xs font-medium uppercase tracking-wider a-text">2026 — Present</div>
+                            <div class="mt-1 text-xs text-slate-500">Petaling Jaya, Malaysia</div>
+                        </div>
+                        <div class="a-rail border-l border-white/10 pb-8 pl-8 md:pb-10 md:pl-10">
+                            <div class="card card-glow tint tint-static tint-bar p-6 shadow-[0_30px_60px_-30px_rgba(52,211,153,0.5)] sm:p-7">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <div>
+                                        <h3 class="text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">Principal DevOps &amp; Systems Architect</h3>
+                                        <p class="mt-1 text-sm a-text">dobiQueen <span class="text-slate-500">· Leading Smart Laundry Network</span></p>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider a-text">
+                                        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span> Active Role
+                                    </span>
+                                </div>
+                                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">IoT Edge Telemetry:</strong> Architecting real-time machine telemetry networks connecting retail outlet hardware controllers directly with private cloud servers for automated billing and remote diagnostics.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">High-Availability Microservices:</strong> Engineering auto-scaling containerized backend services to absorb peak transactional spikes across hundreds of retail branches with automated failover pipelines.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Cloud Governance &amp; IaC:</strong> Leading transition of core monolithic services into cloud-native serverless infrastructure using Terraform and comprehensive observability dashboards.</span></li>
+                                </ul>
+                                <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+                                    <span class="tag a-tag">IoT Edge</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">MQTT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- ISJ Technology -->
+                    <li class="timeline-item reveal a-indigo relative grid md:grid-cols-[11rem_1fr] md:gap-x-10">
+                        <span class="timeline-dot a-dot absolute left-0 top-1.5 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-ink-950 md:left-[13.5rem] md:top-8"></span>
+                        <div class="a-rail border-l border-white/10 pb-4 pl-8 md:border-0 md:pb-0 md:pl-0 md:pt-6 md:text-right">
+                            <div class="font-mono text-xs font-medium uppercase tracking-wider a-text">2023 — Feb 2026</div>
+                            <div class="mt-1 text-xs text-slate-500">Enterprise Server Integrations</div>
+                        </div>
+                        <div class="a-rail border-l border-white/10 pb-8 pl-8 md:pb-10 md:pl-10">
+                            <div class="card card-glow tint tint-bar p-6 sm:p-7">
+                                <h3 class="text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">Senior Developer &amp; Senior DevOps Engineer</h3>
+                                <p class="mt-1 text-sm a-text">ISJ Technology</p>
+                                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Infrastructure Orchestration:</strong> Directed server topologies and cloud integrations for high-concurrency client systems across cloud providers.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Deployment Automation:</strong> Crafted multi-tier bash and CI/CD pipelines, decreasing deployment window overhead and release bottlenecks by over 60%.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">System Observability:</strong> Built centralized monitoring portals uniting cluster health metrics and telemetry across distributed data instances.</span></li>
+                                </ul>
+                                <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+                                    <span class="tag a-tag">Docker</span><span class="tag">AWS</span><span class="tag">Bash DevOps</span><span class="tag">CI/CD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Unicom -->
+                    <li class="timeline-item reveal a-cyan relative grid md:grid-cols-[11rem_1fr] md:gap-x-10">
+                        <span class="timeline-dot a-dot absolute left-0 top-1.5 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-ink-950 md:left-[13.5rem] md:top-8"></span>
+                        <div class="a-rail border-l border-white/10 pb-4 pl-8 md:border-0 md:pb-0 md:pl-0 md:pt-6 md:text-right">
+                            <div class="font-mono text-xs font-medium uppercase tracking-wider a-text">2020 — 2022</div>
+                            <div class="mt-1 text-xs text-slate-500">Interactive Systems &amp; Web Tech</div>
+                        </div>
+                        <div class="a-rail border-l border-white/10 pb-8 pl-8 md:pb-10 md:pl-10">
+                            <div class="card card-glow tint tint-bar p-6 sm:p-7">
+                                <h3 class="text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">Senior Developer &amp; Team Lead</h3>
+                                <p class="mt-1 text-sm a-text">Unicom Interactive Digital</p>
+                                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Web Game Engine Delivery:</strong> Engineered browser game experiences powered by PhaserJS, supporting massive seasonal marketing promotions and real-time leaderboards.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Architecture Refactoring:</strong> Directed the full migration of legacy client platforms into structured, maintainable modern PHP/Laravel stacks.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">AR &amp; Raspberry Pi Hardware:</strong> Delivered 8thWall WebAR experiences coupled with edge tracking setups built on custom Raspberry Pi hardware units.</span></li>
+                                </ul>
+                                <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+                                    <span class="tag a-tag">PhaserJS</span><span class="tag">Laravel</span><span class="tag">8thWall AR</span><span class="tag">Raspberry Pi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Taifa -->
+                    <li class="timeline-item reveal a-violet relative grid md:grid-cols-[11rem_1fr] md:gap-x-10">
+                        <span class="timeline-dot a-dot absolute left-0 top-1.5 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-ink-950 md:left-[13.5rem] md:top-8"></span>
+                        <div class="a-rail border-l border-white/10 pb-4 pl-8 md:border-0 md:pb-0 md:pl-0 md:pt-6 md:text-right">
+                            <div class="font-mono text-xs font-medium uppercase tracking-wider a-text">2019 — 2020</div>
+                            <div class="mt-1 text-xs text-slate-500">Enterprise Commerce</div>
+                        </div>
+                        <div class="a-rail border-l border-white/10 pb-8 pl-8 md:pb-10 md:pl-10">
+                            <div class="card card-glow tint tint-bar p-6 sm:p-7">
+                                <h3 class="text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">Backend Developer [Lead]</h3>
+                                <p class="mt-1 text-sm a-text">Taifa Ventures</p>
+                                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Java Enterprise Engines:</strong> Designed and deployed modular e-commerce backends with Spring Boot, ensuring strict domain isolation and transactional integrity.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Automated QA Governance:</strong> Spearheaded continuous automated testing verification pipelines across pre-production staging environments.</span></li>
+                                </ul>
+                                <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+                                    <span class="tag a-tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Enterprise APIs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Quintiq -->
+                    <li class="timeline-item reveal a-amber relative grid md:grid-cols-[11rem_1fr] md:gap-x-10">
+                        <span class="timeline-dot a-dot absolute left-0 top-1.5 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-ink-950 md:left-[13.5rem] md:top-8"></span>
+                        <div class="a-rail border-l border-white/10 pb-4 pl-8 md:border-0 md:pb-0 md:pl-0 md:pt-6 md:text-right">
+                            <div class="font-mono text-xs font-medium uppercase tracking-wider a-text">2012 — 2018</div>
+                            <div class="mt-1 text-xs text-slate-500">Global Supply Chain Solutions</div>
+                        </div>
+                        <div class="a-rail border-l border-white/10 pb-8 pl-8 md:pb-10 md:pl-10">
+                            <div class="card card-glow tint tint-bar p-6 sm:p-7">
+                                <h3 class="text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">System Analyst</h3>
+                                <p class="mt-1 text-sm a-text">Quintiq <span class="text-slate-500">· Dassault Systèmes</span></p>
+                                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Cloud Migration Programs:</strong> Planned and executed high-stakes migrations of on-premises operational software directly onto AWS cloud infrastructure.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Ecosystem Integration:</strong> Built unified sync pipelines connecting Salesforce, Marketo, internal accounting databases, and complex enterprise schemas.</span></li>
+                                </ul>
+                                <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+                                    <span class="tag a-tag">AWS Migration</span><span class="tag">Salesforce</span><span class="tag">ETL Pipelines</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Youthasia / SAYS -->
+                    <li class="timeline-item reveal a-pink relative grid md:grid-cols-[11rem_1fr] md:gap-x-10">
+                        <span class="timeline-dot a-dot absolute left-0 top-1.5 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-ink-950 md:left-[13.5rem] md:top-8"></span>
+                        <div class="a-rail border-l border-white/10 pb-4 pl-8 md:border-0 md:pb-0 md:pl-0 md:pt-6 md:text-right">
+                            <div class="font-mono text-xs font-medium uppercase tracking-wider a-text">2010 — 2012</div>
+                            <div class="mt-1 text-xs text-slate-500">High Scale Media</div>
+                        </div>
+                        <div class="border-l border-transparent pl-8 md:pl-10">
+                            <div class="card card-glow tint tint-bar p-6 sm:p-7">
+                                <h3 class="text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">Web Developer &amp; System Architect</h3>
+                                <p class="mt-1 text-sm a-text">Youthasia Sdn Bhd <span class="text-slate-500">· SAYS</span></p>
+                                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">High-Write Database Tuning:</strong> Optimized database read/write throughput on high-traffic Ruby on Rails apps supporting millions of monthly visits.</span></li>
+                                    <li class="bullet a-bullet"><span><strong class="font-medium text-white">Anti-Fraud Security Architecture:</strong> Designed client browser fingerprinting logic to combat click-fraud and suspicious traffic in reward programs.</span></li>
+                                </ul>
+                                <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+                                    <span class="tag a-tag">Ruby on Rails</span><span class="tag">MySQL Tuning</span><span class="tag">Fraud Prevention</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] bg-ink-900/40 py-24 sm:py-32">
+            <div class="pointer-events-none absolute rounded-full blur-[120px] no-print -right-32 -top-20 h-[30rem] w-[40rem] bg-amber-500/10" aria-hidden="true"></div>
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
+                <div class="reveal mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <div>
+                        <span class="eyebrow text-amber-300"><span class="eyebrow-num">04</span> Deployed Instances</span>
+                        <h2 class="section-title">Live Projects &amp; <span class="text-gradient-amber">Platforms</span></h2>
+                        <p class="section-lead">Explore real production deployments, custom rule-databases, and interactive web tools.</p>
+                    </div>
+                    <div class="no-print relative w-full md:w-72">
+                        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+                        <input type="text" id="project-search" oninput="filterLiveProjects()" placeholder="Filter nodes by keyword..." aria-label="Filter projects" class="w-full rounded-xl border border-white/[0.08] bg-ink-950/70 py-2.5 pl-10 pr-4 font-mono text-xs text-white placeholder-slate-500 transition focus:border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-amber-400/20">
+                    </div>
+                </div>
+
+                <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" id="portfolio-cards-container">
+                    <div class="reveal card card-glow tint tint-bar a-sky project-card flex flex-col">
+                        <div class="mb-5 flex items-center justify-between">
+                            <div class="icon-tile a-icon"><i data-lucide="globe" class="h-5 w-5"></i></div>
+                            <span class="a-pill inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px]"><span class="a-dot h-1.5 w-1.5 rounded-full"></span>ONLINE</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Commercial &amp; Community Portals</h3>
+                        <p class="mb-6 mt-2 text-[13px] leading-relaxed text-slate-400">Central hubs configured for dynamic content rendering, e-commerce workflows, and event ticketing.</p>
+                        <div class="space-y-2">
+                            <a href="https://adventurershallmy.com/" target="_blank" rel="noopener" class="link-row a-link"><span>adventurershallmy.com</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://seasideclocktower.com/" target="_blank" rel="noopener" class="link-row a-link"><span>Seaside Clocktower</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://malaysialarp.com/" target="_blank" rel="noopener" class="link-row a-link"><span>malaysialarp.com</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://thecatsgrace.com/" target="_blank" rel="noopener" class="link-row a-link"><span>thecatsgrace.com</span><i data-lucide="arrow-up-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-emerald project-card flex flex-col" style="--d: 80ms">
+                        <div class="mb-5 flex items-center justify-between">
+                            <div class="icon-tile a-icon"><i data-lucide="book-open" class="h-5 w-5"></i></div>
+                            <span class="a-pill inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px]"><span class="a-dot h-1.5 w-1.5 rounded-full"></span>7 NODES</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">TTRPG Digital Compendiums</h3>
+                        <p class="mb-6 mt-2 text-[13px] leading-relaxed text-slate-400">High-speed lookup matrices, responsive character assistants, and dynamic rule engines.</p>
+                        <div class="space-y-2">
+                            <a href="https://pokemon5e.online/" target="_blank" rel="noopener" class="link-row a-link"><span>pokemon5e.online</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://thecommonhall.com/" target="_blank" rel="noopener" class="link-row a-link"><span>thecommonhall.com</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://symbaroum.online/" target="_blank" rel="noopener" class="link-row a-link"><span>symbaroum.online</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://dnd5e.online/" target="_blank" rel="noopener" class="link-row a-link"><span>dnd5e.online</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://daggerheart.digital/" target="_blank" rel="noopener" class="link-row a-link"><span>daggerheart.digital</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://dragonage.online/" target="_blank" rel="noopener" class="link-row a-link"><span>dragonage.online</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://oathbound.online/" target="_blank" rel="noopener" class="link-row a-link"><span>oathbound.online</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://dragonage.online" target="_blank" rel="noopener" class="link-row a-link"><span>dragonage.online</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://astranoire.online/" target="_blank" rel="noopener" class="link-row a-link"><span>astranoire.online</span><i data-lucide="arrow-up-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="reveal card card-glow tint tint-bar a-fuchsia project-card flex flex-col" style="--d: 160ms">
+                        <div class="mb-5 flex items-center justify-between">
+                            <div class="icon-tile a-icon"><i data-lucide="gamepad-2" class="h-5 w-5"></i></div>
+                            <span class="a-pill inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px]"><span class="a-dot h-1.5 w-1.5 rounded-full"></span>REALTIME</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Web Games &amp; Utility Engines</h3>
+                        <p class="mb-6 mt-2 text-[13px] leading-relaxed text-slate-400">Realtime physics engines and gaming interfaces developed using PhaserJS and custom WebGL shaders.</p>
+                        <div class="space-y-2">
+                            <a href="https://myparadisium.com/game" target="_blank" rel="noopener" class="link-row a-link"><span>myparadisium.com/game</span><i data-lucide="arrow-up-right"></i></a>
+                            <a href="https://myparadisium.com/tools" target="_blank" rel="noopener" class="link-row a-link"><span>myparadisium.com/tools</span><i data-lucide="arrow-up-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="no-projects" class="hidden py-10 text-center font-mono text-xs text-slate-500">No nodes match that keyword.</p>
+
+                <div class="reveal mt-6 flex flex-col items-start gap-4 rounded-2xl border border-amber-400/15 bg-gradient-to-r from-amber-400/[0.06] to-transparent p-6 sm:flex-row">
+                    <div class="icon-tile border-amber-400/25 bg-amber-400/10 text-amber-300"><i data-lucide="shield-alert" class="h-5 w-5"></i></div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-white">Enterprise Confidentiality &amp; NDA Compliance</h4>
+                        <p class="mt-1.5 text-[13px] leading-relaxed text-slate-400">A considerable portion of my production work encompasses proprietary IoT edge firmware, POS payment settlement networks, and internal banking integrations guarded by non-disclosure agreements. Abstracted architecture patterns, topology blueprints, and infrastructure scripts are available upon private request.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] py-24 sm:py-32">
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(40%_80%_at_30%_100%,rgba(99,102,241,0.22),transparent_70%),radial-gradient(40%_80%_at_70%_100%,rgba(217,70,239,0.18),transparent_70%)]"></div>
+            <div class="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
+                <div class="reveal">
+                    <span class="eyebrow text-pink-300"><span class="eyebrow-num">05</span> Secure Connection Node</span>
+                    <h2 class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">Let's engineer something <span class="text-gradient">exceptional.</span></h2>
+                    <p class="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-400 sm:text-base">Available for senior architectural leadership, DevOps consulting, cloud migration roadmaps, and specialized infrastructure contracts.</p>
+                </div>
+
+                <div class="mx-auto mt-12 grid max-w-3xl gap-4 text-left sm:grid-cols-2">
+                    <a href="https://wa.me/60162157280" target="_blank" rel="noopener" class="reveal card card-glow tint tint-bar a-emerald group flex items-center gap-4">
+                        <div class="icon-tile a-icon h-12 w-12 transition-transform group-hover:scale-105"><i data-lucide="phone-call" class="h-5 w-5"></i></div>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Direct WhatsApp / Mobile</div>
+                            <div class="mt-0.5 font-mono text-base font-medium text-white transition-colors group-hover:text-emerald-200 sm:text-lg">+60 16-215 7280</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="ml-auto h-4 w-4 shrink-0 text-slate-600 transition group-hover:text-emerald-300"></i>
+                    </a>
+
+                    <div class="reveal card card-glow tint tint-bar a-fuchsia group flex items-center gap-4" style="--d: 80ms">
+                        <div class="icon-tile a-icon h-12 w-12 transition-transform group-hover:scale-105"><i data-lucide="mail" class="h-5 w-5"></i></div>
+                        <a href="mailto:reshwindblade@gmail.com" class="min-w-0 flex-1">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Email</div>
+                            <div class="mt-0.5 truncate font-mono text-base font-medium text-white transition-colors hover:text-fuchsia-200 sm:text-lg">reshwindblade@gmail.com</div>
                         </a>
-                        <button onclick="copyEmailToClipboard()" class="px-6 py-3.5 glass hover:bg-slate-800/80 text-white font-bold rounded-xl transition-all border border-slate-700/80 flex items-center gap-2 group">
-                            <i data-lucide="copy" class="w-4 h-4 text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
-                            <span>Copy Email</span>
+                        <button onclick="copyEmailToClipboard()" class="shrink-0 rounded-lg border border-white/10 p-2 text-slate-400 transition hover:border-fuchsia-400/50 hover:text-fuchsia-200" title="Copy email" aria-label="Copy email address">
+                            <i data-lucide="copy" class="h-4 w-4"></i>
                         </button>
-                        <a href="https://wa.me/60162157280" target="_blank" rel="noopener" class="px-4 py-3.5 glass hover:bg-emerald-500/10 text-emerald-400 rounded-xl transition-all border border-emerald-500/20 flex items-center gap-1.5" title="WhatsApp Message">
-                            <i data-lucide="message-square" class="w-4 h-4"></i>
-                            <span class="text-xs font-mono font-bold">WhatsApp</span>
-                        </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 w-full" id="hero-terminal">
-                    <div class="glass-premium rounded-2xl overflow-hidden border border-slate-800/90 shadow-2xl relative">
-                        <!-- Terminal Title Bar -->
-                        <div class="bg-slate-950/90 px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-                                <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
-                                <span class="text-xs text-slate-400 font-mono ml-2">bash ~ ssh harmeshver@k8s-master-node</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 bg-indigo-500/10 px-2 py-0.5 rounded text-[10px] font-mono text-indigo-400 border border-indigo-500/20">
-                                <i data-lucide="lock" class="w-3 h-3"></i> ROOT PRIVILEGES
-                            </div>
-                        </div>
-
-                        <!-- Tab Header -->
-                        <div class="bg-slate-900/50 border-b border-slate-800/60 flex text-xs font-mono overflow-x-auto">
-                            <button onclick="switchTerminalTab('system')" id="tab-system" class="px-4 py-2.5 border-r border-slate-800/60 bg-slate-950 text-indigo-400 border-b-2 border-b-indigo-500 flex items-center gap-1.5 shrink-0">
-                                <i data-lucide="cpu" class="w-3.5 h-3.5"></i> cluster_stats.sh
-                            </button>
-                            <button onclick="switchTerminalTab('skills')" id="tab-skills" class="px-4 py-2.5 border-r border-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-950/40 flex items-center gap-1.5 shrink-0">
-                                <i data-lucide="file-code" class="w-3.5 h-3.5"></i> stack_manifest.yml
-                            </button>
-                            <button onclick="switchTerminalTab('ping')" id="tab-ping" class="px-4 py-2.5 border-r border-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-950/40 flex items-center gap-1.5 shrink-0">
-                                <i data-lucide="activity" class="w-3.5 h-3.5"></i> telemetry_probe.py
-                            </button>
-                            <button onclick="switchTerminalTab('interactive')" id="tab-interactive" class="px-4 py-2.5 border-r border-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-950/40 flex items-center gap-1.5 shrink-0">
-                                <i data-lucide="terminal" class="w-3.5 h-3.5"></i> live_shell >_
-                            </button>
-                        </div>
-
-                        <!-- Terminal Display Screen -->
-                        <div class="p-5 bg-slate-950/95 font-mono text-xs h-80 overflow-y-auto custom-scroll" id="terminal-screen">
-                            <!-- Tab 1: System Telemetry -->
-                            <div id="content-system" class="space-y-4">
-                                <div class="text-slate-500 flex justify-between">
-                                    <span># [INIT] Probing telemetry across regional clusters...</span>
-                                    <span class="text-emerald-400">[ALL HEALTHY]</span>
-                                </div>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div class="bg-slate-900/70 p-3 rounded-xl border border-slate-800">
-                                        <div class="text-[10px] text-slate-400 uppercase">CLUSTER WORKLOAD</div>
-                                        <div class="text-base font-bold text-emerald-400 flex items-center gap-1.5 mt-0.5">
-                                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> 99.8% Healthy
-                                        </div>
-                                    </div>
-                                    <div class="bg-slate-900/70 p-3 rounded-xl border border-slate-800">
-                                        <div class="text-[10px] text-slate-400 uppercase">CONTAINER REGISTRY</div>
-                                        <div class="text-base font-bold text-indigo-400 mt-0.5">0 Defect Rate</div>
-                                    </div>
-                                </div>
-                                <div class="space-y-2.5 pt-1">
-                                    <div>
-                                        <div class="flex justify-between text-[11px] mb-1">
-                                            <span class="text-slate-300">Kubernetes, Docker & CI/CD Automation</span>
-                                            <span class="text-cyan-400 font-bold">96%</span>
-                                        </div>
-                                        <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
-                                            <div class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 w-[96%]"></div>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="flex justify-between text-[11px] mb-1">
-                                            <span class="text-slate-300">Backend API Services (Java / Laravel / Python)</span>
-                                            <span class="text-indigo-400 font-bold">94%</span>
-                                        </div>
-                                        <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
-                                            <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 w-[94%]"></div>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="flex justify-between text-[11px] mb-1">
-                                            <span class="text-slate-300">IoT Edge Device Telemetry & Hardware Systems</span>
-                                            <span class="text-emerald-400 font-bold">90%</span>
-                                        </div>
-                                        <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
-                                            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 w-[90%]"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Tab 2: YAML Stack -->
-                            <div id="content-skills" class="hidden space-y-1 text-slate-300">
-                                <span class="text-indigo-400 font-bold">architect:</span> <span class="text-amber-300">"Harmeshver Singh"</span><br>
-                                <span class="text-indigo-400 font-bold">specialization:</span> <span class="text-cyan-300">"High Concurrency & Edge IoT Infrastructure"</span><br>
-                                <span class="text-indigo-400 font-bold">active_role:</span> <span class="text-emerald-300">"Principal DevOps & Systems Architect @ dobiQueen"</span><br>
-                                <span class="text-indigo-400 font-bold">infrastructure_mesh:</span><br>
-                                &nbsp;&nbsp;- <span class="text-slate-200">Kubernetes (K8s), Docker Swarm, MicroK8s</span><br>
-                                &nbsp;&nbsp;- <span class="text-slate-200">Terraform (IaC), Ansible, GitHub Actions CI/CD</span><br>
-                                &nbsp;&nbsp;- <span class="text-slate-200">AWS (EKS, Lambda, SQS, S3, RDS, CloudWatch)</span><br>
-                                <span class="text-indigo-400 font-bold">core_backends:</span><br>
-                                &nbsp;&nbsp;- <span class="text-slate-200">PHP/Laravel, Java/Spring Boot, Python, Ruby on Rails</span><br>
-                                <span class="text-indigo-400 font-bold">client_engines:</span><br>
-                                &nbsp;&nbsp;- <span class="text-slate-200">Vue.js, React, PhaserJS, TailwindCSS, WebSockets</span><br>
-                                <span class="text-indigo-400 font-bold">security_compliance:</span> <span class="text-purple-300">"Zero-Trust, RBAC, Hardware Edge Encryption"</span>
-                            </div>
-
-                            <!-- Tab 3: Ping Probe -->
-                            <div id="content-ping" class="hidden space-y-2">
-                                <div class="text-slate-500"># python3 telemetry_probe.py --ping-all --geo MY-SEASIA</div>
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between bg-slate-900/60 p-2 rounded border border-slate-800">
-                                        <span class="text-slate-300">adventurershallmy.com</span>
-                                        <span class="text-emerald-400 font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>24ms [LIVE]</span>
-                                    </div>
-                                    <div class="flex items-center justify-between bg-slate-900/60 p-2 rounded border border-slate-800">
-                                        <span class="text-slate-300">symbaroum.online</span>
-                                        <span class="text-emerald-400 font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>28ms [LIVE]</span>
-                                    </div>
-                                    <div class="flex items-center justify-between bg-slate-900/60 p-2 rounded border border-slate-800">
-                                        <span class="text-slate-300">dnd5e.online</span>
-                                        <span class="text-emerald-400 font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>32ms [LIVE]</span>
-                                    </div>
-                                    <div class="flex items-center justify-between bg-slate-900/60 p-2 rounded border border-slate-800">
-                                        <span class="text-slate-300">paradisium.website/game</span>
-                                        <span class="text-cyan-400 font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>41ms [LIVE]</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Tab 4: Interactive Live Shell -->
-                            <div id="content-interactive" class="hidden space-y-2">
-                                <div class="text-slate-400 text-[11px]">
-                                    Type a command (<span class="text-indigo-400 font-bold">help</span>, <span class="text-cyan-400 font-bold">skills</span>, <span class="text-emerald-400 font-bold">roles</span>, <span class="text-amber-400 font-bold">contact</span>, <span class="text-slate-300 font-bold">clear</span>):
-                                </div>
-                                <div id="interactive-output" class="space-y-1 text-slate-300 leading-snug max-h-48 overflow-y-auto"></div>
-                                <form id="interactive-form" onsubmit="handleShellCommand(event)" class="flex items-center gap-2 pt-1">
-                                    <span class="text-emerald-400 font-bold">guest@harmeshver-box:~$</span>
-                                    <input type="text" id="interactive-input" class="bg-transparent text-white border-none outline-none flex-1 font-mono text-xs" autocomplete="off" placeholder="type 'help'...">
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="blueprint" class="py-24 bg-slate-950 border-t border-slate-900 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">System Architecture Visualizer</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white">Distributed Enterprise Topology</h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    An architectural overview representing how I design multi-tenant cloud ecosystems, edge IoT data ingest, and zero-downtime deployment meshes.
+                <p class="reveal mt-10 inline-flex items-center gap-2 font-mono text-xs text-slate-500">
+                    <i data-lucide="info" class="h-4 w-4 text-slate-500"></i>
+                    <span>Need an offline version? Use <button onclick="window.print()" class="text-indigo-300 underline decoration-indigo-400/40 underline-offset-4 hover:text-indigo-200">Print / Export PDF</button> for HR and recruitment review.</span>
                 </p>
             </div>
+        </section>
+    </main>
 
-            <!-- Architecture Grid Model -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-                
-                <!-- Step 1: Edge & Ingress -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4 border border-cyan-500/20">
-                        <i data-lucide="globe" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-[10px] font-mono text-cyan-400 tracking-widest uppercase">Layer 01 // Ingress</span>
-                    <h3 class="text-lg font-bold text-white mt-1 mb-2">Edge & Load Balancing</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                        Cloudflare / AWS CloudFront edge caching, SSL offloading, DDoS mitigations, and Traefik ingress controller.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">WAF</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Traefik</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">TLS 1.3</span>
-                    </div>
-                </div>
-
-                <!-- Step 2: Microservices Mesh -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 border border-indigo-500/20">
-                        <i data-lucide="layers" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-[10px] font-mono text-indigo-400 tracking-widest uppercase">Layer 02 // Orchestration</span>
-                    <h3 class="text-lg font-bold text-white mt-1 mb-2">Kubernetes & Services</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                        Containerized Spring Boot & Laravel worker pools, auto-scaling horizontal pod autoscalers (HPA), and Redis cache clusters.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">K8s Clusters</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Docker</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Redis</span>
-                    </div>
-                </div>
-
-                <!-- Step 3: IoT Edge & Telemetry -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 border border-emerald-500/20">
-                        <i data-lucide="cpu" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-[10px] font-mono text-emerald-400 tracking-widest uppercase">Layer 03 // Edge Computing</span>
-                    <h3 class="text-lg font-bold text-white mt-1 mb-2">IoT Telemetry Pipe</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                        Hardware controllers at retail outlets transmit live sensor telemetry and financial tokens via secure lightweight MQTT/WebSocket protocols.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">MQTT</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">WebSockets</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Edge Gateway</span>
-                    </div>
-                </div>
-
-                <!-- Step 4: Observability & IaC -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4 border border-amber-500/20">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-[10px] font-mono text-amber-400 tracking-widest uppercase">Layer 04 // Observability</span>
-                    <h3 class="text-lg font-bold text-white mt-1 mb-2">IaC & APM Monitoring</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                        Infrastructure defined in Terraform with automated Canary deployment pipelines, Prometheus, Grafana, and automated incident alarms.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Terraform</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Prometheus</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Grafana</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="py-24 bg-slate-900/30 relative border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">Battle-Tested Capabilities</span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Core Technical Arsenal</h2>
-                </div>
-                <!-- Interactive Category Buttons -->
-                <div class="flex flex-wrap bg-slate-950 p-1.5 rounded-xl border border-slate-800">
-                    <button onclick="filterSkills('all')" id="btn-skill-all" class="px-4 py-2 text-xs font-mono font-bold rounded-lg bg-indigo-600 text-white transition-all">All Nodes</button>
-                    <button onclick="filterSkills('devops')" id="btn-skill-devops" class="px-4 py-2 text-xs font-mono font-medium text-slate-400 rounded-lg hover:text-white transition-all">DevOps & Cloud</button>
-                    <button onclick="filterSkills('backend')" id="btn-skill-backend" class="px-4 py-2 text-xs font-mono font-medium text-slate-400 rounded-lg hover:text-white transition-all">Core Backend</button>
-                    <button onclick="filterSkills('frontend')" id="btn-skill-frontend" class="px-4 py-2 text-xs font-mono font-medium text-slate-400 rounded-lg hover:text-white transition-all">Frontend & Games</button>
-                </div>
-            </div>
-
-            <!-- Skills Cards Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
-                
-                <!-- DevOps Card -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="devops">
-                    <div>
-                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-5 border border-emerald-500/20">
-                            <i data-lucide="server" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Cloud & Container Orchestration</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-6">
-                            Architecting resilient multi-node clusters, automated zero-downtime rolling updates, and self-healing topologies.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono">
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-emerald-300">Kubernetes (K8s)</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-emerald-300">Docker Swarm</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-emerald-300">Terraform (IaC)</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">AWS / EC2 / SQS</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">CI/CD Pipelines</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">Bash Automation</span>
-                    </div>
-                </div>
-
-                <!-- Backend Card -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="backend">
-                    <div>
-                        <div class="w-12 h-12 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center mb-5 border border-indigo-500/20">
-                            <i data-lucide="code" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Core Backend & Database Systems</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-6">
-                            Engineered for high transactional throughput, ACID-compliance, strict security barriers, and thread concurrency.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono">
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-indigo-300">Laravel / PHP</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-indigo-300">Java / Spring Boot</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-indigo-300">MySQL & MariaDB</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">Python Scripting</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">Ruby on Rails</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">RESTful / WebSockets</span>
-                    </div>
-                </div>
-
-                <!-- Frontend & Gaming Engine Card -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="frontend">
-                    <div>
-                        <div class="w-12 h-12 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center mb-5 border border-cyan-500/20">
-                            <i data-lucide="layout" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">UI Architecture & Web Gaming</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-6">
-                            Building real-time graphical interfaces, interactive canvas game loops, and responsive interfaces with lightweight footprints.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono">
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">VueJS / React</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">PhaserJS Engine</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">Tailwind CSS</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">Web Audio & Canvas</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">8thWall AR</span>
-                        <span class="bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">TypeScript</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="py-24 bg-slate-950 relative border-t border-slate-900">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-20 space-y-3">
-                <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Deployment Chronology</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white">Career Architecture Log</h2>
-                <p class="text-slate-400 text-sm">
-                    16+ years of verified production leadership across enterprise commerce, consumer apps, and real-time systems.
-                </p>
-            </div>
-
-            <!-- Timeline Elements Container -->
-            <div class="relative timeline-track space-y-12">
-
-                <!-- 1. dobiQueen (2026 - Present) -->
-                <div class="relative flex flex-col lg:flex-row items-start lg:items-center group">
-                    <div class="hidden lg:block w-1/2 pr-12 text-right">
-                        <span class="text-emerald-400 font-mono font-bold text-sm tracking-widest uppercase flex items-center justify-end gap-2">
-                            2026 — Present
-                            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
-                        </span>
-                        <p class="text-slate-500 text-xs font-mono mt-1">Petaling Jaya, Malaysia</p>
-                    </div>
-                    <!-- Indicator Dot -->
-                    <div class="absolute left-[13px] lg:left-1/2 lg:-ml-2.5 z-20 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-950 shadow-lg shadow-emerald-500/50"></div>
-                    <!-- Card Content -->
-                    <div class="lg:w-1/2 pl-12 w-full">
-                        <div class="glass-premium p-6 sm:p-8 rounded-3xl border border-emerald-500/30 hover:border-emerald-500/60 transition-all">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="lg:hidden text-emerald-400 font-mono font-bold text-xs">2026 — Present</span>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono tracking-wider uppercase">Active Role</span>
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-emerald-300 transition-colors">Principal DevOps & Systems Architect</h3>
-                            <p class="text-emerald-400 font-medium text-sm mb-4">dobiQueen (Leading Smart Laundry Network)</p>
-                            <ul class="text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">IoT Edge Telemetry:</strong> Architecting real-time machine telemetry networks connecting retail outlet hardware controllers directly with private cloud servers for automated billing and remote diagnostics.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">High-Availability Microservices:</strong> Engineering auto-scaling containerized backend services to absorb peak transactional spikes across hundreds of retail branches with automated failover pipelines.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Cloud Governance & IaC:</strong> Leading transition of core monolithic services into cloud-native serverless infrastructure using Terraform and comprehensive observability dashboards.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-800">IoT Edge</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Kubernetes</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Terraform</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">MQTT</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. ISJ Tech (2023 - Feb 2026) -->
-                <div class="relative flex flex-col lg:flex-row-reverse items-start lg:items-center group">
-                    <div class="hidden lg:block w-1/2 pl-12 text-left">
-                        <span class="text-indigo-400 font-mono font-bold text-sm tracking-widest uppercase">2023 — Feb 2026</span>
-                        <p class="text-slate-500 text-xs font-mono mt-1">Enterprise Server Integrations</p>
-                    </div>
-                    <div class="absolute left-[13px] lg:left-1/2 lg:-ml-2 z-20 w-4 h-4 bg-indigo-600 rounded-full border-4 border-slate-950"></div>
-                    <div class="lg:w-1/2 pr-0 lg:pr-12 pl-12 lg:pl-0 w-full">
-                        <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all">
-                            <span class="lg:hidden text-indigo-400 font-mono font-bold text-xs mb-1 block">2023 — Feb 2026</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-indigo-300 transition-colors">Senior Developer & Senior DevOps Engineer</h3>
-                            <p class="text-indigo-400 font-medium text-sm mb-4">ISJ Technology</p>
-                            <ul class="text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Infrastructure Orchestration:</strong> Directed server topologies and cloud integrations for high-concurrency client systems across cloud providers.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Deployment Automation:</strong> Crafted multi-tier bash and CI/CD pipelines, decreasing deployment window overhead and release bottlenecks by over 60%.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">System Observability:</strong> Built centralized monitoring portals uniting cluster health metrics and telemetry across distributed data instances.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-800">Docker</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">AWS</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Bash DevOps</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">CI/CD</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Unicom (2020 - 2022) -->
-                <div class="relative flex flex-col lg:flex-row items-start lg:items-center group">
-                    <div class="hidden lg:block w-1/2 pr-12 text-right">
-                        <span class="text-cyan-400 font-mono font-bold text-sm tracking-widest uppercase">2020 — 2022</span>
-                        <p class="text-slate-500 text-xs font-mono mt-1">Interactive Systems & Web Tech</p>
-                    </div>
-                    <div class="absolute left-[13px] lg:left-1/2 lg:-ml-2 z-20 w-4 h-4 bg-cyan-500 rounded-full border-4 border-slate-950"></div>
-                    <div class="lg:w-1/2 pl-12 w-full">
-                        <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all">
-                            <span class="lg:hidden text-cyan-400 font-mono font-bold text-xs mb-1 block">2020 — 2022</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-cyan-300 transition-colors">Senior Developer & Team Lead</h3>
-                            <p class="text-cyan-400 font-medium text-sm mb-4">Unicom Interactive Digital</p>
-                            <ul class="text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Web Game Engine Delivery:</strong> Engineered browser game experiences powered by PhaserJS, supporting massive seasonal marketing promotions and real-time leaderboards.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Architecture Refactoring:</strong> Directed the full migration of legacy client platforms into structured, maintainable modern PHP/Laravel stacks.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">AR & Raspberry Pi Hardware:</strong> Delivered 8thWall WebAR experiences coupled with edge tracking setups built on custom Raspberry Pi hardware units.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">PhaserJS</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Laravel</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">8thWall AR</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Raspberry Pi</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Taifa (2019 - 2020) -->
-                <div class="relative flex flex-col lg:flex-row-reverse items-start lg:items-center group">
-                    <div class="hidden lg:block w-1/2 pl-12 text-left">
-                        <span class="text-indigo-400 font-mono font-bold text-sm tracking-widest uppercase">2019 — 2020</span>
-                        <p class="text-slate-500 text-xs font-mono mt-1">Enterprise Commerce</p>
-                    </div>
-                    <div class="absolute left-[13px] lg:left-1/2 lg:-ml-2 z-20 w-4 h-4 bg-indigo-600 rounded-full border-4 border-slate-950"></div>
-                    <div class="lg:w-1/2 pr-0 lg:pr-12 pl-12 lg:pl-0 w-full">
-                        <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all">
-                            <span class="lg:hidden text-indigo-400 font-mono font-bold text-xs mb-1 block">2019 — 2020</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-indigo-300 transition-colors">Backend Developer [Lead]</h3>
-                            <p class="text-indigo-400 font-medium text-sm mb-4">Taifa Ventures</p>
-                            <ul class="text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Java Enterprise Engines:</strong> Designed and deployed modular e-commerce backends with Spring Boot, ensuring strict domain isolation and transactional integrity.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Automated QA Governance:</strong> Spearheaded continuous automated testing verification pipelines across pre-production staging environments.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-800">Java</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-800">Spring Boot</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Enterprise APIs</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Quintiq (2012 - 2018) -->
-                <div class="relative flex flex-col lg:flex-row items-start lg:items-center group">
-                    <div class="hidden lg:block w-1/2 pr-12 text-right">
-                        <span class="text-cyan-400 font-mono font-bold text-sm tracking-widest uppercase">2012 — 2018</span>
-                        <p class="text-slate-500 text-xs font-mono mt-1">Global Supply Chain Solutions</p>
-                    </div>
-                    <div class="absolute left-[13px] lg:left-1/2 lg:-ml-2 z-20 w-4 h-4 bg-cyan-500 rounded-full border-4 border-slate-950"></div>
-                    <div class="lg:w-1/2 pl-12 w-full">
-                        <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all">
-                            <span class="lg:hidden text-cyan-400 font-mono font-bold text-xs mb-1 block">2012 — 2018</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-cyan-300 transition-colors">System Analyst</h3>
-                            <p class="text-cyan-400 font-medium text-sm mb-4">Quintiq (Dassault Systèmes)</p>
-                            <ul class="text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Cloud Migration Programs:</strong> Planned and executed high-stakes migrations of on-premises operational software directly onto AWS cloud infrastructure.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Ecosystem Integration:</strong> Built unified sync pipelines connecting Salesforce, Marketo, internal accounting databases, and complex enterprise schemas.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">AWS Migration</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Salesforce</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">ETL Pipelines</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. Youthasia / SAYS (2010 - 2012) -->
-                <div class="relative flex flex-col lg:flex-row-reverse items-start lg:items-center group">
-                    <div class="hidden lg:block w-1/2 pl-12 text-left">
-                        <span class="text-indigo-400 font-mono font-bold text-sm tracking-widest uppercase">2010 — 2012</span>
-                        <p class="text-slate-500 text-xs font-mono mt-1">High Scale Media</p>
-                    </div>
-                    <div class="absolute left-[13px] lg:left-1/2 lg:-ml-2 z-20 w-4 h-4 bg-indigo-600 rounded-full border-4 border-slate-950"></div>
-                    <div class="lg:w-1/2 pr-0 lg:pr-12 pl-12 lg:pl-0 w-full">
-                        <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all">
-                            <span class="lg:hidden text-indigo-400 font-mono font-bold text-xs mb-1 block">2010 — 2012</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-indigo-300 transition-colors">Web Developer & System Architect</h3>
-                            <p class="text-indigo-400 font-medium text-sm mb-4">Youthasia Sdn Bhd (SAYS)</p>
-                            <ul class="text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">High-Write Database Tuning:</strong> Optimized database read/write throughput on high-traffic Ruby on Rails apps supporting millions of monthly visits.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                    <span><strong class="text-white">Anti-Fraud Security Architecture:</strong> Designed client browser fingerprinting logic to combat click-fraud and suspicious traffic in reward programs.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-800">Ruby on Rails</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">MySQL Tuning</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Fraud Prevention</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="portfolio" class="py-24 bg-slate-900/40 relative border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">Deployed Instances</span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-3">Live Projects & Platforms</h2>
-                    <p class="text-slate-400 text-sm mt-1">Explore real production deployments, custom rule-databases, and interactive web tools.</p>
-                </div>
-                <!-- Real-time node search filter -->
-                <div class="relative w-full md:w-72">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5"></i>
-                    <input type="text" id="project-search" oninput="filterLiveProjects()" placeholder="Filter nodes by keyword..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-mono">
-                </div>
-            </div>
-
-            <!-- Portfolio Cards Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-cards-container">
-                
-                <!-- Card 1: Primary Hubs -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between project-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
-                                <i data-lucide="globe" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> ONLINE
-                            </span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1">Commercial & Community Portals</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-5">
-                            Central hubs configured for dynamic content rendering, e-commerce workflows, and event ticketing.
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <a href="https://adventurershallmy.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-indigo-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-indigo-400 transition-colors">adventurershallmy.com</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-indigo-400"></i>
-                        </a>
-                        <a href="https://seasideclocktower.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-indigo-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-indigo-400 transition-colors">Seaside Clocktower</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-indigo-400"></i>
-                        </a>
-                        <a href="https://malaysialarp.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-indigo-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-indigo-400 transition-colors">malaysialarp.com</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-indigo-400"></i>
-                        </a>
-                        <a href="https://thecatsgrace.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-indigo-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-indigo-400 transition-colors">thecatsgrace.com</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-indigo-400"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 2: TTRPG Databases -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between project-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20">
-                                <i data-lucide="book-open" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> 7 NODES
-                            </span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1">TTRPG Digital Compendiums</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-5">
-                            High-speed lookup matrices, responsive character assistants, and dynamic rule engines.
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <a href="https://symbaroum.online/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-emerald-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-emerald-400 transition-colors">symbaroum.online</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-emerald-400"></i>
-                        </a>
-                        <a href="https://dnd5e.online/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-emerald-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-emerald-400 transition-colors">dnd5e.online</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-emerald-400"></i>
-                        </a>
-                        <a href="https://daggerheart.digital/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-emerald-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-emerald-400 transition-colors">daggerheart.digital</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-emerald-400"></i>
-                        </a>
-                        <a href="https://oathbound.digital/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-emerald-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-emerald-400 transition-colors">oathbound.digital</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-emerald-400"></i>
-                        </a>
-                        <a href="https://dragonage.online" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-emerald-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-emerald-400 transition-colors">dragonage.online</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-emerald-400"></i>
-                        </a>
-                        <a href="https://astranoire.online/" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-emerald-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-emerald-400 transition-colors">astranoire.online</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-emerald-400"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 3: Games & Interactive Tools -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between project-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center border border-cyan-500/20">
-                                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> REALTIME
-                            </span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1">Web Games & Utility Engines</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-5">
-                            Realtime physics engines and gaming interfaces developed using PhaserJS and custom WebGL shaders.
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <a href="https://paradisium.website/game" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-cyan-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-cyan-400 transition-colors">paradisium.website/game</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-cyan-400"></i>
-                        </a>
-                        <a href="https://paradisium.website/tools" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 bg-slate-950/80 rounded-xl border border-slate-800/90 hover:border-cyan-500/50 transition-all group/link">
-                            <span class="text-xs text-slate-200 font-mono group-hover/link:text-cyan-400 transition-colors">paradisium.website/tools</span>
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-500 group-hover/link:text-cyan-400"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="mt-8 glass-premium p-6 rounded-2xl border border-amber-500/20 bg-gradient-to-r from-amber-500/5 via-transparent to-transparent flex flex-col sm:flex-row items-start gap-4">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/25">
-                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h4 class="text-sm font-bold text-white">Enterprise Confidentiality & NDA Compliance</h4>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-                        A considerable portion of my production work encompasses proprietary IoT edge firmware, POS payment settlement networks, and internal banking integrations guarded by non-disclosure agreements. Abstracted architecture patterns, topology blueprints, and infrastructure scripts are available upon private request.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-16 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-950 border-y border-indigo-500/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div class="space-y-1">
-                    <div class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-white">16+</div>
-                    <div class="text-slate-400 font-mono text-[10px] tracking-widest uppercase">Years in Production</div>
-                </div>
-                <div class="space-y-1">
-                    <div class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-white">50+</div>
-                    <div class="text-slate-400 font-mono text-[10px] tracking-widest uppercase">Cloud Topologies Built</div>
-                </div>
-                <div class="space-y-1">
-                    <div class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-white">99.99%</div>
-                    <div class="text-slate-400 font-mono text-[10px] tracking-widest uppercase">Service Availability Record</div>
-                </div>
-                <div class="space-y-1">
-                    <div class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-white">10+</div>
-                    <div class="text-slate-400 font-mono text-[10px] tracking-widest uppercase">Enterprise Stacks Mastered</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-24 bg-slate-950 relative border-t border-slate-900">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
-            <div class="space-y-3">
-                <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full">Secure Connection Node</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white">Let's Engineer Something Exceptional.</h2>
-                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
-                    Available for senior architectural leadership, DevOps consulting, cloud migration roadmaps, and specialized infrastructure contracts.
-                </p>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-                <!-- Phone card with WhatsApp Link -->
-                <a href="https://wa.me/60162157280" target="_blank" rel="noopener" class="glass-card p-6 rounded-2xl flex flex-col items-center group">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform border border-indigo-500/20">
-                        <i data-lucide="phone-call" class="w-6 h-6"></i>
-                    </div>
-                    <span class="text-[10px] font-mono uppercase text-slate-500 tracking-wider">Direct WhatsApp / Mobile</span>
-                    <span class="text-xl font-mono font-bold text-white mt-1 group-hover:text-indigo-400 transition-colors">+60 16-215 7280</span>
-                </a>
-
-                <!-- Email Interactive Card -->
-                <button onclick="copyEmailToClipboard()" class="glass-card p-6 rounded-2xl flex flex-col items-center group text-center">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform border border-indigo-500/20">
-                        <i data-lucide="mail" class="w-6 h-6"></i>
-                    </div>
-                    <span class="text-[10px] font-mono uppercase text-slate-500 tracking-wider">Click to Copy Node Email</span>
-                    <span class="text-xl font-mono font-bold text-white mt-1 group-hover:text-indigo-400 transition-colors">reshwindblade@gmail.com</span>
-                </button>
-            </div>
-
-            <!-- Print Action Reminder -->
-            <div class="inline-flex items-center gap-2 text-xs font-mono text-slate-500">
-                <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
-                <span>Need an offline version? Use the <button onclick="window.print()" class="text-indigo-400 underline font-bold">Print / Export PDF</button> command for HR and recruitment review.</span>
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-12 bg-slate-950 border-t border-slate-900/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500 font-mono">
+    <footer class="relative py-10">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-500/60 to-transparent"></div>
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 font-mono text-xs text-slate-500 sm:px-8 md:flex-row">
             <div class="space-y-1 text-center md:text-left">
-                <p class="text-slate-300 font-bold">© 2026 Harmeshver Singh. All Rights Reserved.</p>
-                <p>Principal DevOps Architect & Senior Full Stack Engineer • Petaling Jaya, Malaysia</p>
+                <p class="text-slate-300">© 2026 Harmeshver Singh. All Rights Reserved.</p>
+                <p>Principal DevOps Architect &amp; Senior Full Stack Engineer · Petaling Jaya, Malaysia</p>
             </div>
             <div class="flex items-center gap-4">
-                <span class="flex items-center gap-1.5 text-emerald-400">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Nodes Operational
-                </span>
-                <span>|</span>
-                <a href="#navbar" class="text-slate-400 hover:text-white transition-colors">Back to Top ↑</a>
+                <span class="flex items-center gap-1.5 text-emerald-400"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>Nodes Operational</span>
+                <span class="text-slate-700">|</span>
+                <a href="#about" class="text-slate-400 transition-colors hover:text-white">Back to Top ↑</a>
             </div>
         </div>
     </footer>
 
-    <div id="toast-box" class="fixed bottom-6 right-6 z-[100] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="glass-premium border border-indigo-500/40 text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
-                <i data-lucide="check" class="w-4 h-4"></i>
-            </div>
+    <!-- Toast -->
+    <div id="toast-box" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 right-6 z-[100] translate-y-4 opacity-0 transition-all duration-300">
+        <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-900/95 px-4 py-3.5 shadow-2xl shadow-black/50 backdrop-blur-xl">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"><i data-lucide="check" class="h-4 w-4"></i></div>
             <div>
-                <p class="text-xs font-bold font-mono text-white">EMAIL COPIED TO CLIPBOARD</p>
-                <p class="text-[11px] text-slate-400 font-mono">reshwindblade@gmail.com</p>
+                <p class="font-mono text-xs font-medium text-white">EMAIL COPIED TO CLIPBOARD</p>
+                <p class="font-mono text-[11px] text-slate-400">reshwindblade@gmail.com</p>
             </div>
         </div>
     </div>
 
     <script>
+        const EMAIL = 'reshwindblade@gmail.com';
+
         document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
+            initReveal();
+            initNavSpy();
         });
 
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 40) {
-                navbar.classList.add('bg-slate-950/90', 'shadow-2xl', 'backdrop-blur-md');
-            } else {
-                navbar.classList.remove('bg-slate-950/90', 'shadow-2xl', 'backdrop-blur-md');
+        // Navbar background + scroll progress
+        const navbar = document.getElementById('navbar');
+        const progress = document.getElementById('scroll-progress');
+        function onScroll() {
+            const scrolled = window.scrollY > 24;
+            navbar.classList.toggle('bg-ink-950/80', scrolled);
+            navbar.classList.toggle('backdrop-blur-xl', scrolled);
+            navbar.classList.toggle('border-white/[0.06]', scrolled);
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Scroll reveal
+        function initReveal() {
+            const items = document.querySelectorAll('.reveal');
+            const bars = document.querySelectorAll('.skill-bar');
+            const fillBars = () => bars.forEach(b => { b.style.width = b.dataset.w; });
+            bars.forEach(b => { b.style.width = '0'; b.style.transition = 'width 1.2s cubic-bezier(0.16,1,0.3,1) 0.4s'; });
+
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('is-in'));
+                fillBars();
+                return;
             }
-        });
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-in');
+                        if (e.target.id === 'hero-terminal') fillBars();
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            items.forEach(el => io.observe(el));
+        }
+
+        // Highlight the nav link for the section in view
+        function initNavSpy() {
+            const links = document.querySelectorAll('[data-nav]');
+            if (!('IntersectionObserver' in window) || !links.length) return;
+            const spy = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        links.forEach(l => l.classList.toggle('is-active', l.dataset.nav === e.target.id));
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            ['about', 'blueprint', 'skills', 'experience', 'portfolio', 'contact'].forEach(id => {
+                const s = document.getElementById(id);
+                if (s) spy.observe(s);
+            });
+        }
 
         function toggleMenu() {
             const menu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('menu-icon');
-            menu.classList.toggle('hidden');
-            if (menu.classList.contains('hidden')) {
-                menuIcon.setAttribute('data-lucide', 'menu');
-            } else {
-                menuIcon.setAttribute('data-lucide', 'x');
-            }
-            lucide.createIcons();
+            const open = menu.classList.toggle('hidden') === false;
+            document.getElementById('menu-icon-open').classList.toggle('hidden', open);
+            document.getElementById('menu-icon-close').classList.toggle('hidden', !open);
+            document.getElementById('menu-btn').setAttribute('aria-expanded', String(open));
         }
 
         function switchTerminalTab(tab) {
-            const tabs = ['system', 'skills', 'ping', 'interactive'];
-            tabs.forEach(t => {
+            ['system', 'skills', 'ping', 'interactive'].forEach(t => {
                 const content = document.getElementById(`content-${t}`);
-                const btn = document.getElementById(`tab-${t}`);
-                if (content) content.classList.add('hidden');
-                if (btn) {
-                    btn.className = "px-4 py-2.5 border-r border-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-950/40 flex items-center gap-1.5 shrink-0";
-                }
+                if (content) content.classList.toggle('hidden', t !== tab);
             });
-
-            const activeContent = document.getElementById(`content-${tab}`);
-            const activeBtn = document.getElementById(`tab-${tab}`);
-            if (activeContent) activeContent.classList.remove('hidden');
-            if (activeBtn) {
-                activeBtn.className = "px-4 py-2.5 border-r border-slate-800/60 bg-slate-950 text-indigo-400 border-b-2 border-b-indigo-500 flex items-center gap-1.5 shrink-0";
-            }
-
+            document.querySelectorAll('.term-tab').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
             if (tab === 'interactive') {
-                setTimeout(() => {
-                    const input = document.getElementById('interactive-input');
-                    if (input) input.focus();
-                }, 100);
+                setTimeout(() => document.getElementById('interactive-input')?.focus(), 50);
             }
-            lucide.createIcons();
         }
 
         function handleShellCommand(event) {
@@ -1135,44 +1050,51 @@
             const cmd = input.value.trim().toLowerCase();
             input.value = '';
 
+            if (cmd === 'clear') { output.innerHTML = ''; return; }
+
             const promptLine = document.createElement('div');
             promptLine.className = 'text-slate-400';
-            promptLine.innerHTML = `<span class="text-emerald-400">guest@harmeshver-box:~$</span> ${cmd}`;
+            const p = document.createElement('span');
+            p.className = 'text-emerald-400';
+            p.textContent = 'guest@harmeshver-box:~$ ';
+            promptLine.append(p, document.createTextNode(cmd));
             output.appendChild(promptLine);
+            if (cmd === '') return;
 
             const response = document.createElement('div');
-            response.className = 'text-slate-200 pl-2 pb-1 font-mono text-xs';
+            response.className = 'pb-1 pl-2 font-mono text-xs text-slate-200';
 
             switch (cmd) {
                 case 'help':
-                    response.innerHTML = `
-                        Available commands:<br>
-                        - <strong class="text-cyan-400">skills</strong>: List technical stacks<br>
-                        - <strong class="text-cyan-400">roles</strong>: View career milestones<br>
-                        - <strong class="text-cyan-400">contact</strong>: Get direct contact credentials<br>
-                        - <strong class="text-cyan-400">infra</strong>: Show cluster layout<br>
-                        - <strong class="text-cyan-400">clear</strong>: Reset terminal screen<br>
-                    `;
+                    response.innerHTML = `Available commands:<br>
+                        - <strong class="font-medium text-cyan-300">skills</strong>: List technical stacks<br>
+                        - <strong class="font-medium text-cyan-300">roles</strong>: View career milestones<br>
+                        - <strong class="font-medium text-cyan-300">contact</strong>: Get direct contact credentials<br>
+                        - <strong class="font-medium text-cyan-300">infra</strong>: Show cluster layout<br>
+                        - <strong class="font-medium text-cyan-300">clear</strong>: Reset terminal screen`;
                     break;
                 case 'skills':
-                    response.innerHTML = `<span class="text-indigo-400">Core:</span> Kubernetes, Terraform, AWS, Docker, Laravel, Spring Boot, Python, Vue, PhaserJS, IoT Edge.`;
+                    response.innerHTML = `<span class="text-indigo-300">Core:</span> Kubernetes, Terraform, AWS, Docker, Laravel, Spring Boot, Python, Vue, PhaserJS, IoT Edge.`;
                     break;
                 case 'roles':
-                    response.innerHTML = `<span class="text-emerald-400">2026-Present:</span> dobiQueen (Principal DevOps Architect)<br><span class="text-indigo-400">2023-2026:</span> ISJ Tech (Senior DevOps/Dev)<br><span class="text-cyan-400">2020-2022:</span> Unicom (Lead Dev)<br><span class="text-slate-400">2012-2018:</span> Quintiq (System Analyst)`;
+                    response.innerHTML = `<span class="text-emerald-300">2026-Present:</span> dobiQueen (Principal DevOps Architect)<br><span class="text-indigo-300">2023-2026:</span> ISJ Tech (Senior DevOps/Dev)<br><span class="text-cyan-300">2020-2022:</span> Unicom (Lead Dev)<br><span class="text-slate-400">2012-2018:</span> Quintiq (System Analyst)`;
                     break;
                 case 'contact':
-                    response.innerHTML = `Email: <span class="text-cyan-300">reshwindblade@gmail.com</span> | WhatsApp: <span class="text-emerald-300">+60 16-215 7280</span>`;
+                    response.innerHTML = `Email: <span class="text-cyan-300">${EMAIL}</span> | WhatsApp: <span class="text-emerald-300">+60 16-215 7280</span>`;
                     break;
                 case 'infra':
-                    response.innerHTML = `Ingress [Traefik] -> K8s Mesh [Spring/Laravel] -> IoT Edge Brokers [MQTT] -> RDS / TimeSeries Observability.`;
+                    response.textContent = 'Ingress [Traefik] -> K8s Mesh [Spring/Laravel] -> IoT Edge Brokers [MQTT] -> RDS / TimeSeries Observability.';
                     break;
-                case 'clear':
-                    output.innerHTML = '';
-                    return;
-                case '':
-                    return;
-                default:
-                    response.innerHTML = `<span class="text-rose-400">command not found: ${cmd}</span>. Type <strong class="text-indigo-400">'help'</strong> for available commands.`;
+                default: {
+                    const err = document.createElement('span');
+                    err.className = 'text-rose-400';
+                    err.textContent = `command not found: ${cmd}`;
+                    response.append(err, document.createTextNode('. Type '));
+                    const h = document.createElement('strong');
+                    h.className = 'font-medium text-indigo-300';
+                    h.textContent = "'help'";
+                    response.append(h, document.createTextNode(' for available commands.'));
+                }
             }
 
             output.appendChild(response);
@@ -1181,65 +1103,42 @@
         }
 
         function filterSkills(category) {
-            const grid = document.getElementById('skills-grid');
-            if (!grid) return;
-            const items = grid.querySelectorAll('[data-category]');
-            const categories = ['all', 'devops', 'backend', 'frontend'];
-
-            categories.forEach(cat => {
-                const btn = document.getElementById(`btn-skill-${cat}`);
-                if (btn) {
-                    if (cat === category) {
-                        btn.className = "px-4 py-2 text-xs font-mono font-bold rounded-lg bg-indigo-600 text-white transition-all";
-                    } else {
-                        btn.className = "px-4 py-2 text-xs font-mono font-medium text-slate-400 rounded-lg hover:text-white transition-all";
-                    }
-                }
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.filter === category);
             });
-
-            items.forEach(item => {
-                const itemCategory = item.getAttribute('data-category');
-                if (category === 'all' || itemCategory === category) {
-                    item.classList.remove('hidden');
-                    item.classList.add('animate__animated', 'animate__fadeIn');
-                } else {
-                    item.classList.add('hidden');
-                }
+            document.querySelectorAll('#skills-grid [data-category]').forEach(item => {
+                const show = category === 'all' || item.dataset.category === category;
+                item.classList.toggle('hidden', !show);
+                if (show) item.classList.add('is-in');
             });
         }
 
         function filterLiveProjects() {
-            const query = document.getElementById('project-search').value.toLowerCase();
-            const cards = document.querySelectorAll('.project-card');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (text.includes(query)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+            const query = document.getElementById('project-search').value.trim().toLowerCase();
+            let visible = 0;
+            document.querySelectorAll('.project-card').forEach(card => {
+                const match = card.innerText.toLowerCase().includes(query);
+                card.style.display = match ? '' : 'none';
+                if (match) visible++;
             });
+            document.getElementById('no-projects').classList.toggle('hidden', visible > 0);
         }
 
-        function copyEmailToClipboard() {
-            const tempInput = document.createElement('input');
-            tempInput.value = 'reshwindblade@gmail.com';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            // Display Toast notification
-            const toast = document.getElementById('toast-box');
-            if (toast) {
-                toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
-                toast.classList.add('opacity-100', 'translate-y-0');
-
-                setTimeout(() => {
-                    toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
-                    toast.classList.remove('opacity-100', 'translate-y-0');
-                }, 3500);
+        async function copyEmailToClipboard() {
+            try {
+                await navigator.clipboard.writeText(EMAIL);
+            } catch {
+                const tmp = document.createElement('input');
+                tmp.value = EMAIL;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                tmp.remove();
             }
+            const toast = document.getElementById('toast-box');
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window.__toastT);
+            window.__toastT = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 3000);
         }
     </script>
 </body>
